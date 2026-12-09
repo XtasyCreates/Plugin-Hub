@@ -1,0 +1,15 @@
+{
+  "own": [],
+  "hidden": [],
+  "order": [
+    "release",
+    "package",
+    "request",
+    "trial",
+    "sale",
+    "sales10"
+  ],
+  "since": {
+    "sale": "2026-12-05T16:03:32.3813384+01:00"
+  }
+}

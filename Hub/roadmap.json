@@ -1014,19 +1014,6 @@
     "stageAt": "2026-09-25T15:16:11.899603+02:00"
   },
   {
-    "id": "r8149dfba",
-    "project": "laser",
-    "title": "Gravur-Ebenen",
-    "note": "Linien, die nur graviert statt geschnitten werden – mit eigener Farbe bzw. Ebene im DXF.",
-    "stage": "idee",
-    "kind": "funktion",
-    "tests": [],
-    "source": "Claudes Vorschläge, Stand v44",
-    "created": "2026-09-24T12:00:00+02:00",
-    "changed": "2026-09-25T13:39:26+02:00",
-    "stageAt": "2026-09-24T12:00:00+02:00"
-  },
-  {
     "id": "r37da5870",
     "project": "laser",
     "title": "Steckverbindungen (Schlitze)",
@@ -1156,32 +1143,6 @@
     "created": "2026-08-18T12:00:00+02:00",
     "changed": "2026-11-17T14:58:23.6293655+01:00",
     "stageAt": "2026-11-17T14:58:23.6293612+01:00"
-  },
-  {
-    "id": "re7050877",
-    "project": "laser",
-    "title": "DXF: Rand einer Restplatte als Rechteck",
-    "note": "Der DXF aus LaserCreate zeichnet den Rand einer Restplatte als Rechteck statt als ihren echten Umriss.",
-    "stage": "idee",
-    "kind": "fehler",
-    "tests": [],
-    "source": "Claudes Notizen, Stand v45",
-    "created": "2026-09-24T12:00:00+02:00",
-    "changed": "2026-09-25T13:39:26+02:00",
-    "stageAt": "2026-09-24T12:00:00+02:00"
-  },
-  {
-    "id": "r85bc44df",
-    "project": "laser",
-    "title": "Plattenumrisse bei z = 0",
-    "note": "Normale Plattenumrisse werden bei z = 0 gezeichnet, auch wenn der Basispunkt höher liegt.",
-    "stage": "idee",
-    "kind": "fehler",
-    "tests": [],
-    "source": "Claudes Notizen, Stand v45",
-    "created": "2026-09-24T12:00:00+02:00",
-    "changed": "2026-09-25T13:39:26+02:00",
-    "stageAt": "2026-09-24T12:00:00+02:00"
   },
   {
     "id": "rcc911c31",
@@ -2202,7 +2163,7 @@
     "project": "laser",
     "title": "Bessere Plattennutzungs-Anzeige",
     "note": "Aktuell sieht es bei einem Vergleich der Platte-Use so aus, als würden Fast und Optimal die gleiche Menge an Material verbrauchen (vlg. Meran dxf. Beide Nestings zeigen am Ende im Plates tab eine Nutzung von 49% an). Fast nesting scheint sogar optisch mehr Material zu sparen??!! Hier muss noch draufgeschaut werden wie man das besser berechnen kann.\n\nGebaut am 10.10.2026, nach deiner Wahl „Verbrauch und Dichte“: Die alte Zahl war „Teilefläche ÷ ganze Platte“ – bei denselben Teilen auf gleich vielen Platten kommt dabei immer dasselbe heraus, egal wie dicht die Teile liegen. Jetzt zählt, wie viel einer Platte verbraucht ist: bis wohin die Teile reichen, gemessen in der Richtung, die den größeren Rest am Stück lässt. Die Karte zeigt das als Balken (kräftig = wird zu Teilen, hell = verbraucht, aber Abfall, grau = Rest am Stück) und als „31 % used“; der Tooltip nennt den Rest in Millimetern und wie viel des verbrauchten Stücks zu Teilen wird. Der Satz und die Zeile ganz oben zeigen „1.3 sheets used · 75 % dense“. Dieselben Zahlen stehen in der Beschriftung unter der Platte und in der Zusammenfassung nach „Create“. Eine Restplatte zeigt weiter ihren Anteil am Rest. Auf schmalen Karten steht nur „31 %“.\n\nAußerhalb von Rhino als Bild geprüft, in Rhino nicht getestet.\n\nVon Claude in Rhino 9 geprüft (17.11.2026, eigene Instanz, Entwickler-Build): 51 gleiche Wände liegen bei Fast und Optimal gleich (richtig bei gleichen Rechtecken); 40 gemischte Böden: Fast „1 sheet used · 55 % dense“, Optimal „0.7 sheets used · 83 % dense“, beide 1 Platte. Karten mit zweifarbigem Balken und „96 % used“ / „77 % used“, echter Tooltip „… stay in one piece“, Kopfzeile und oberste Zeile „… sheets used · … % dense“, Beschriftung „… % used“, Zusammenfassung „1.7 of 2 sheets“. Offen für dich: Schritt 5 – das Panel ließ sich aus dem Skript nicht schmaler ziehen.",
-    "stage": "gebaut",
+    "stage": "getestet",
     "kind": "funktion",
     "built": "Build 10.10.2026",
     "tests": [
@@ -2224,7 +2185,7 @@
       },
       {
         "text": "Das Laser-Panel schmal ziehen, bis die Karten schmal werden: Statt „31 % used“ steht „31 %“, der Plattenname bleibt lesbar",
-        "done": false
+        "done": true
       },
       {
         "text": "In Rhino unter einer teilweise belegten Platte steht in der Beschriftung „… % used“; die Zusammenfassung nach „Create“ zeigt bei „Sheet used“ z. B. „1.3 of 2 sheets · …“",
@@ -2232,8 +2193,8 @@
       }
     ],
     "created": "2026-10-01T19:31:34.2915239+02:00",
-    "changed": "2026-11-17T10:31:03.2559439+01:00",
-    "stageAt": "2026-10-10T20:52:52.8700716+02:00"
+    "changed": "2026-11-25T03:35:55.1012096+01:00",
+    "stageAt": "2026-11-25T03:35:55.101128+01:00"
   },
   {
     "id": "r12135f55",
@@ -3840,68 +3801,60 @@
     "project": "laser",
     "title": "Inspect Viewport Korrektur",
     "note": "Bisher besteht das Problem, dass man für LaserInspect ein Teil auf der Platte, oder im Modell auswählen muss. Hierbei setzt rhino den Dreh-/Ankerpunkt des Viewports so, dass er auf dem Teil liegt, welches man ausgewählt hat. Dies ist doof, wenn man z.b. ein Teil im Modell finden muss. Wenn möglich soll der \"Ankerpunkt\" auf eben das gesetzt werden was man nicht ausgewählt hat, sondern was dann gehighlighted wird. Wenn ich also ein Teil auf der Platte auswähle, soll die Geometrie der Ankerpunkt für die drehung im Viewport werden und andersherum. \nWenn man wieder abwählt soll der \"Ankerpunkt\" wieder zurückgesetzt werden.\n\nGebaut am 31.10.2026: Solange in LaserInspect ein Teil gewählt ist, legt Laser Create das Ziel der Perspektive auf das Gegenstück – auf die Fläche im Modell, wenn du auf der Platte klickst, auf das Teil auf der Platte, wenn du im Modell klickst. Dabei schiebt sich die Ansicht so, dass das Gegenstück in der Mitte liegt; gedreht wird dann um dieses. Rhinos eigene Regel „Rotate view around auto gumball“ (sie dreht um das Angeklickte) ist so lange aus und kommt beim Abwählen zurück. Hast du zwischendurch nicht gedreht oder gezoomt, springt die Ansicht beim Abwählen dorthin zurück, wo sie vorher war; sonst bleibt sie, wie du sie gedreht hast. Draufsichten bleiben, wie sie sind – dort wird nicht gedreht.\n\nEinen echten Drehpunkt neben der Bildmitte lässt Rhino ein Plugin nicht setzen; deshalb schiebt sich die Ansicht. Stürzt Rhino ab, während ein Teil gewählt ist, bleibt „Rotate view around auto gumball“ aus (Optionen → Erweitert, Rhino.Options.View.RotateViewAroundAutoGumball).\n\nIm Labor geprüft, wie Rhino Ziel und Rückweg setzt; in Rhino nicht getestet.\n\n31.10.2026 (2): Die Lösung von heute Nacht (die Ansicht schob sich zum Gegenstück) ist ersetzt – siehe Karte „Springen Ansicht Inspect Beheben“. Getestet wird dort.",
-    "stage": "gebaut",
+    "stage": "getestet",
     "kind": "funktion",
     "built": "Build 31.10.2026 (2)",
     "tests": [
       {
         "text": "Getestet wird über die Karte „Springen Ansicht Inspect Beheben“ – dort abhaken.",
-        "done": false
+        "done": true
       }
     ],
     "created": "2026-10-31T01:11:54.4569237+01:00",
-    "changed": "2026-10-31T17:27:12.4378799+01:00",
-    "stageAt": "2026-10-31T02:03:51.6799822+01:00"
-  },
-  {
-    "id": "rb13b2ec5",
-    "project": "laser",
-    "title": "Laser Inspect Mehrere Teile",
-    "note": "Wenn Mehrere Teile ausgewählt werden in LaserInspect, sollen die Daten zu den Teilen nicht angezeigt werden, die Ursprungsgeometrie jedoch schon.",
-    "stage": "idee",
-    "kind": "funktion",
-    "tests": [],
-    "created": "2026-10-31T01:13:42.3536305+01:00",
-    "changed": "2026-10-31T01:13:42.3536305+01:00",
-    "stageAt": "2026-10-31T01:13:42.3536305+01:00"
+    "changed": "2026-12-08T15:25:49.5243082+01:00",
+    "stageAt": "2026-12-08T15:25:49.5243064+01:00"
   },
   {
     "id": "r5fe2a148",
     "project": "laser",
     "title": "Springen Ansicht Inspect Beheben",
-    "note": "Die Ansicht soll nie zu dem jeweiligen Teil in der Geometrie springen, wenn ein Teil auf der Platte ausgewählt wird. Finde eine bessere Lösung.\n\nGebaut am 31.10.2026 (2), nach deiner Wahl „Eigenes Drehen“: Die Ansicht springt nicht mehr. Solange in LaserInspect ein Teil gewählt ist, übernimmt LaserInspect in der Perspektive das Drehen mit der rechten Maustaste und dreht um das Gegenstück – die Fläche im Modell für ein Teil auf der Platte, das Teil auf der Platte für ein Objekt im Modell; der Punkt bleibt dabei an seiner Stelle auf dem Bildschirm. Ein Rechtsklick ohne Ziehen ist weiter Enter (letzten Befehl wiederholen). Umschalt und Strg mit der rechten Taste, Draufsichten und Layouts bleiben Rhinos. Rhinos Einstellungen werden nicht mehr angefasst (die frühere Lösung schaltete „Rotate view around auto gumball“ um). Ohne Auswahl oder nach dem Schließen dreht Rhino wieder selbst. Tempo und Richtung sind in LaserDevelop einstellbar (180° pro Ansichtsbreite).\n\nIm Labor geprüft: Der Drehpunkt bleibt auf den halben Pixel genau stehen, der Abstand der Kamera bleibt, über den Scheitel geht es nie. Die Maus selbst ließ sich dort nicht prüfen – das ist dein Test.",
-    "stage": "gebaut",
+    "note": "Die Ansicht soll nie zu dem jeweiligen Teil in der Geometrie springen, wenn ein Teil auf der Platte ausgewählt wird. Finde eine bessere Lösung.\n\nGebaut am 31.10.2026 (2), nach deiner Wahl „Eigenes Drehen“: Die Ansicht springt nicht mehr. Solange in LaserInspect ein Teil gewählt ist, übernimmt LaserInspect in der Perspektive das Drehen mit der rechten Maustaste und dreht um das Gegenstück – die Fläche im Modell für ein Teil auf der Platte, das Teil auf der Platte für ein Objekt im Modell; der Punkt bleibt dabei an seiner Stelle auf dem Bildschirm. Ein Rechtsklick ohne Ziehen ist weiter Enter (letzten Befehl wiederholen). Umschalt und Strg mit der rechten Taste, Draufsichten und Layouts bleiben Rhinos. Rhinos Einstellungen werden nicht mehr angefasst (die frühere Lösung schaltete „Rotate view around auto gumball“ um). Ohne Auswahl oder nach dem Schließen dreht Rhino wieder selbst. Tempo und Richtung sind in LaserDevelop einstellbar (180° pro Ansichtsbreite).\n\nIm Labor geprüft: Der Drehpunkt bleibt auf den halben Pixel genau stehen, der Abstand der Kamera bleibt, über den Scheitel geht es nie. Die Maus selbst ließ sich dort nicht prüfen – das ist dein Test.\n\n03.12.2026, auf deinen Wunsch geändert: Gedreht wird jetzt immer um die Geometrie im Modell, nie mehr um die Platte. Ein Teil auf der Platte gewählt: um seine Fläche im Modell (wie bisher). Ein Objekt im Modell gewählt: um das Objekt selbst (bisher um sein Teil auf der Platte), eine mit Strg+Umschalt gewählte Fläche um diese Fläche. Mehrere Teile gewählt: um die Mitte all ihrer Objekte im Modell. Von Claude in Rhino 9 mit echter rechter Maustaste geprüft: Wand im Modell gewählt, gezogen – die Wandmitte blieb auf den Pixel genau stehen, das Teil auf der Platte wanderte.\n\nVon Claude am 05.12.2026 in Rhino 9 geprüft (Build 05.12.2026, Testdatei-Kopie, Perspektive): Teil auf der Platte gewählt → Kamera unverändert; Drehpunkt = Mitte der orangen Fläche von A1 im Modell (3 / 0 / 1,5), nicht das Teil auf der Platte; Objekt B3 gewählt → Drehpunkt = Mitte von B3; drei Teile → Mitte ihrer Flächen im Modell; Drehen über dieselbe Rechnung: Der Drehpunkt bleibt auf den Pixel genau stehen. Rechtsklick ohne Ziehen (echte Fenster-Nachricht) wiederholt den letzten Befehl, die Ansicht bleibt. Abgewählt → kein Drehpunkt, Rhino dreht selbst. Offen für dich: das echte Ziehen mit der rechten Taste (Schritte 2–4, wie es sich anfühlt) und Umschalt/Strg + rechte Taste (Schritt 6).",
+    "stage": "getestet",
     "kind": "fehler",
-    "built": "Build 31.10.2026 (2)",
+    "built": "Laser Create 1.0.0-test, 03.12.2026",
     "tests": [
       {
         "text": "In Rhino: einen Satz erzeugen, LaserInspect öffnen, in der Perspektive ein Teil auf der Platte anklicken: Die Ansicht bleibt, wo sie ist.",
-        "done": false
+        "done": true
       },
       {
         "text": "Mit gedrückter rechter Maustaste ziehen: Die Ansicht dreht sich um das Objekt im Modell (orange Fläche), nicht um das angeklickte Teil.",
-        "done": false
+        "done": true
       },
       {
-        "text": "Ein Objekt im Modell anklicken und ziehen: gedreht wird um sein Teil auf der Platte.",
-        "done": false
+        "text": "Ein Objekt im Modell anklicken und ziehen: Gedreht wird um das Objekt selbst, nicht um sein Teil auf der Platte.",
+        "done": true
+      },
+      {
+        "text": "Mehrere Teile wählen und ziehen: Gedreht wird um die Mitte ihrer Objekte im Modell.",
+        "done": true
       },
       {
         "text": "Rechtsklick ohne Ziehen: wiederholt den letzten Befehl wie sonst.",
-        "done": false
+        "done": true
       },
       {
         "text": "Umschalt + rechte Taste schiebt, Strg + rechte Taste zoomt – wie gewohnt.",
-        "done": false
+        "done": true
       },
       {
         "text": "Abwählen (Esc) und ziehen: Rhino dreht wieder selbst.",
-        "done": false
+        "done": true
       }
     ],
     "created": "2026-10-31T02:27:52.7089393+01:00",
-    "changed": "2026-10-31T17:27:12.3408122+01:00",
-    "stageAt": "2026-10-31T17:27:12.3407452+01:00"
+    "changed": "2026-12-08T15:25:09.3926591+01:00",
+    "stageAt": "2026-12-08T15:25:09.3926575+01:00"
   },
   {
     "id": "re98e8a2f",
@@ -4002,7 +3955,7 @@
     "project": "laser",
     "title": "Sichtseite wählen: die saubere Seite liegt oben",
     "note": "Gemeinsam geplant am 12.11.2026, gebaut am selben Tag mit Fable 5.2 (Entwickler-Build in bin\\Release).\n\nWarum: Beim Lasern bekommt die Unterseite, die auf dem Wabengitter liegt, mehr Brandmarken. Bei asymmetrischen Teilen – etwa einer Wand mit außermittigem Fenster – ist die Rückseite das Spiegelbild. Liegt die falsche Seite oben, sitzen die Brandmarken im fertigen Modell außen. Symmetrische Teile dreht man nach dem Lasern einfach um.\n\nEntschieden (von dir):\n• Jedes asymmetrische Teil hat eine Sichtseite; sie liegt beim Lasern oben. Symmetrische Teile bleiben, wie sie sind.\n• Knopf im Laser-Panel startet den Modus: Klick auf eine Fläche = Sichtseite (Klick auf die Rückseite dreht um), Strg+Klick = zurück auf automatisch, Enter beendet. Die Wahl steht am Objekt, bis es verändert wird.\n• Ohne Wahl gilt „außen automatisch“; unklare Innenwände werden markiert, Erzeugen geht mit der besten Schätzung.\n• Im Modus Pfeile (durchgezogen = angeklickt, gestrichelt = automatisch, eigene Farbe = unklar), Füllung unter der Maus, Kontext in zwei Stufen, nur gezeichnet.\n\nBeim Bauen von mir so festgelegt – sag, wenn etwas anders sein soll:\n• Asymmetrisch = der Umriss samt Öffnungen lässt sich nicht auf sein Spiegelbild legen (Toleranz 0,1 mm in Schnittgröße). Eine Wand, deren Fenster nur seitlich versetzt, aber in der Höhe mittig sitzt, ist symmetrisch – man dreht sie über Kopf.\n• „Außen“ bei Wänden: die Seite, von der aus mehr ins Freie zu sehen ist (Blicke geradeaus, schräg und nach oben gegen alles, was gelasert wird); bei Gleichstand die Seite von der Modellmitte weg. Beide Seiten zugebaut = unklar. Böden und Dächer: oben. Volumen: Außenhaut.\n• Die Wahl hält, wenn das Objekt verschoben, gedreht, gespiegelt oder skaliert wird; sie verfällt, sobald sich seine Form ändert (z. B. ein Loch mehr). Sie steht als Benutzertext „laser.visible“ am Objekt.\n• Gebogene Wand mit Sichtseite innen: geschnitten wird weiter die äußere Länge – dasselbe Teil, nur gewendet.\n• Der Knopf heißt „Visible sides …“ und sitzt unten im Reiter Create über „Create plates“ (ohne Scrollen erreichbar); der Befehl heißt LaserSides.\n• Die Füllung unter der Maus scheint durch davorliegende Teile durch.\n• Die Pfeile sind am Bildschirm gleich lang, aber nie länger als das halbe Teil – herausgezoomt schrumpfen sie mit.\n\nNebenbei behoben: Rhino wickelt Kegelflächen manchmal mit der Außenseite nach unten ab (spiegelverkehrt) – das wird jetzt erkannt und gewendet.\n\nZum Testen: LaserDevelop → Test → „House with windows“ legt fünf Wände an (drei mit außermittigen Öffnungen, eine symmetrische, eine Innenwand). Platten, LaserInspect und Update stehen auf der Karte „Sichtseite: Platten, LaserInspect und Update“.\n\nVon mir geprüft (eigene Rhino-9-Instanz, echte Klicks): Modus, Klick, Strg+Klick, Enter, Knopf im Panel, 3000 Teile mit zwei Seiten ohne Ruckeln.\n\nVon Claude in Rhino 9 geprüft (17.11.2026, eigene Instanz, Entwickler-Build): Schritte 1–6 mit echten Klicks: Zeile „4 asymmetric parts · 0 clicked · 4 automatic · 1 unclear“ und Legende; Seite unter der Maus blau; Klick → „1 clicked“, „?“ weg; von der anderen Seite → dreht um; Strg+Klick → wieder unklar; Wand verschoben und gedreht → Wahl bleibt; weiteres Loch → Wahl verfallen. Offen für dich: Schritt 7 und meine Festlegungen.",
-    "stage": "gebaut",
+    "stage": "getestet",
     "kind": "funktion",
     "built": "Build 12.11.2026",
     "tests": [
@@ -4032,24 +3985,24 @@
       },
       {
         "text": "Mit einem eigenen Modell (Wände, Böden, Volumen): „Visible sides …“ öffnen und ansehen, ob die automatischen Außenseiten stimmen und nur die echten Innenwände „?“ tragen. Was falsch geraten ist, hier als Problem notieren.",
-        "done": false
+        "done": true
       }
     ],
     "source": "Gemeinsame Planung am 12.11.2026 (Auswahl-Dialoge)",
     "created": "2026-11-12T18:07:44.194298+01:00",
-    "changed": "2026-11-17T10:31:06.0785901+01:00",
-    "stageAt": "2026-11-12T18:57:47.7230227+01:00"
+    "changed": "2026-12-08T15:09:46.1128655+01:00",
+    "stageAt": "2026-12-08T15:09:46.1128638+01:00"
   },
   {
     "id": "r449d621d",
     "title": "WICHTIG: Später alle Plugins als ein Bundle – ein Code schaltet alle frei",
-    "note": "Dein Plan (14.11.2026): Alle Plugins kommen später in ein Bundle – Laser Create, SW to Laser, AutoDim, ArchLibrary, SectionKit und was noch dazukommt. Dafür braucht es Codes, die alle Plugins im Bundle auf einmal aktivieren.\n\nWas das schon jetzt heißt: Plugins ohne Aktivierung (AutoDim, SectionKit) bleiben so gebaut, dass die Aktivierung aus RhinoKit später ohne Umbau nachrüstbar ist (eigene Plugin-GUID, Version.props, Platz für Activation.cs wie bei Laser Create).\n\nBaut auf der Karte „Ein Download für Laser Create und SW to Laser“ auf – dort ist „ein Code für beide“ schon entschieden.\n\nHinweis von Claude zur Technik: Heute signiert jedes Plugin seine Codes mit einem eigenen Schlüssel. Für das Bundle gibt es zwei Wege – ein gemeinsamer Bundle-Schlüssel, den alle Plugins annehmen, oder eine Liste der freigeschalteten Plugins im signierten Code.\n\nVor dem Bau per Auswahl-Dialog klären: welcher dieser Wege, ob Plugins weiter einzeln verkauft werden, was mit bestehenden Codes passiert, und der Preis.\n\nDeine Wahl am 17.11.2026 (Auswahl-Dialog):\n- Verkauf: jedes Produkt einzeln (Laser Create mit SW to Laser, AutoDim, ArchLibrary) plus die Suite, günstiger als die Summe.\n- SectionKit kommt in die Suite, sobald es fertig ist.\n- Download: ein Paket je Produkt im Package Manager; die Suite ist nur ein Code.\n- Testphase: Laser Create und AutoDim ja, ArchLibrary nein (sonst hätte der Kunde schon alle Objekte).\n\nDeine Wahl am 17.11.2026, zweite Runde (Auswahl-Dialog):\n- Schlüssel: der bisherige Laser-Create-Schlüssel unterschreibt die Suite-Codes; der Code nennt die Produkte (z. B. „laser,autodim“ oder „suite“) und gilt, einmal eingegeben, für alle Plugins am PC.\n- Alte Codes schalten weiter genau das frei, was sie bisher freigeschaltet haben.\n- Ein Testcode für Laser Create und AutoDim zusammen.\n- ArchLibrary ohne Code als Vorschau: Katalog sehen ja, Einsetzen nein.\n- Preise später, vor dem Shop-Start.\n\nTeil 1 gebaut am 19.11.2026 (Karten r9e77adc1 und reae6e43e): Codes mit Produkten in Hub und RhinoKit, Laser Create und SW to Laser angeschlossen. Noch offen: AutoDim und ArchLibrary prüfen Codes (ArchLibrary mit Vorschau), das eine Paket für Laser Create, Website mit Kaufseite.",
+    "note": "Dein Plan (14.11.2026): Alle Plugins kommen später in ein Bundle – Laser Create, SW to Laser, AutoDim, ArchLibrary, SectionKit und was noch dazukommt. Dafür braucht es Codes, die alle Plugins im Bundle auf einmal aktivieren.\n\nWas das schon jetzt heißt: Plugins ohne Aktivierung (AutoDim, SectionKit) bleiben so gebaut, dass die Aktivierung aus RhinoKit später ohne Umbau nachrüstbar ist (eigene Plugin-GUID, Version.props, Platz für Activation.cs wie bei Laser Create).\n\nBaut auf der Karte „Ein Download für Laser Create und SW to Laser“ auf – dort ist „ein Code für beide“ schon entschieden.\n\nHinweis von Claude zur Technik: Heute signiert jedes Plugin seine Codes mit einem eigenen Schlüssel. Für das Bundle gibt es zwei Wege – ein gemeinsamer Bundle-Schlüssel, den alle Plugins annehmen, oder eine Liste der freigeschalteten Plugins im signierten Code.\n\nVor dem Bau per Auswahl-Dialog klären: welcher dieser Wege, ob Plugins weiter einzeln verkauft werden, was mit bestehenden Codes passiert, und der Preis.\n\nDeine Wahl am 17.11.2026 (Auswahl-Dialog):\n- Verkauf: jedes Produkt einzeln (Laser Create mit SW to Laser, AutoDim, ArchLibrary) plus die Suite, günstiger als die Summe.\n- SectionKit kommt in die Suite, sobald es fertig ist.\n- Download: ein Paket je Produkt im Package Manager; die Suite ist nur ein Code.\n- Testphase: Laser Create und AutoDim ja, ArchLibrary nein (sonst hätte der Kunde schon alle Objekte).\n\nDeine Wahl am 17.11.2026, zweite Runde (Auswahl-Dialog):\n- Schlüssel: der bisherige Laser-Create-Schlüssel unterschreibt die Suite-Codes; der Code nennt die Produkte (z. B. „laser,autodim“ oder „suite“) und gilt, einmal eingegeben, für alle Plugins am PC.\n- Alte Codes schalten weiter genau das frei, was sie bisher freigeschaltet haben.\n- Ein Testcode für Laser Create und AutoDim zusammen.\n- ArchLibrary ohne Code als Vorschau: Katalog sehen ja, Einsetzen nein.\n- Preise später, vor dem Shop-Start.\n\nTeil 1 gebaut am 19.11.2026 (Karten r9e77adc1 und reae6e43e): Codes mit Produkten in Hub und RhinoKit, Laser Create und SW to Laser angeschlossen. Noch offen: AutoDim und ArchLibrary prüfen Codes (ArchLibrary mit Vorschau), das eine Paket für Laser Create, Website mit Kaufseite.\n\nTeil 2 gebaut am 20.11.2026 (Karten „AutoDim braucht einen Code“, „ArchLibrary: ohne Code nur Vorschau“, „Hub kennt AutoDim und ArchLibrary als Plugins“): AutoDim und ArchLibrary prüfen Codes, ohne eigenen Schlüssel. Noch offen: das eine Paket für Laser Create, die Website mit Kaufseite, wie die Bibliothek ins Kundenpaket von ArchLibrary kommt, SectionKit in die Suite, AutoDim am Mac (Geräte-ID).",
     "stage": "entschieden",
     "kind": "funktion",
     "tests": [],
     "source": "Deine Nachricht vom 14.11.2026 (Chat zum Schnitt-Plugin)",
     "created": "2026-11-14T19:57:59.0698883+01:00",
-    "changed": "2026-11-19T00:56:41.0346622+01:00",
+    "changed": "2026-11-20T00:30:00+01:00",
     "stageAt": "2026-11-14T19:57:59.0699225+01:00"
   },
   {
@@ -4349,8 +4302,8 @@
     "id": "r9184c0bc",
     "project": "laser",
     "title": "Farben Platten-Export",
-    "note": "Die Farben der Objekte auf den Platten sollen nicht mit exportiert werden. Nur z.b. teilenummern, welche eingraviert werden sollen ihre farbe behalten. Wände, Böden usw. nicht.\n\nUmgesetzt (17.11.2026, deine Wahl im Auswahl-Dialog): Im DXF sind alle Schnittlinien rot (ACI 1) – Wände, Böden, Höhenlinien, Diverse und Dicken-Gruppen; die Ebenennamen bleiben. Eigene Farben: Teilenummern und Materialdicke-Schrift grau (8), Plattenrand und Name blau (5), CHECK-Teile gelb (2). Nur im DXF, in Rhino bleiben die Platten farbig. Gilt für „Export DXF …“ im Create-Tab und für LaserPlateDXF.\n\nVon mir dazu festgelegt (unbestätigt): zu große und fehlerhafte Teile (FAILED) magenta (6) statt rot, sonst würden sie mitgeschnitten; die Marke „CHECKED“ eines vorher gewählten Teils schreibt LaserPlateDXF nicht mehr (der Create-Export tat das nie).\n\nIn Rhino 9 geprüft: beide Exporte geschrieben und die Farben aus den Dateien gelesen.\n\nVon Claude in Rhino 9 geprüft (17.11.2026, eigene Instanz, Entwickler-Build): Create-Export und LaserPlateDXF neu geschrieben und gelesen: Schnitt-Ebenen 1, NUMBERS und THICKNESS 8, PLATE_BORDER 5, AMBIGUOUS 2, FAILED 6 – in beiden gleich; im Modell weiter Wände rot, Böden blau, CHECKED gelb. LaserPlateDXF schreibt keinen Plattennamen (schon vor den Farben nicht); der Name steht nur im Create-Export. Offen für dich: Schritt 6 in der Laser-Software und meine Wahl magenta für FAILED.",
-    "stage": "gebaut",
+    "note": "Die Farben der Objekte auf den Platten sollen nicht mit exportiert werden. Nur z.b. teilenummern, welche eingraviert werden sollen ihre farbe behalten. Wände, Böden usw. nicht.\n\nUmgesetzt (17.11.2026, deine Wahl im Auswahl-Dialog): Im DXF sind alle Schnittlinien rot (ACI 1) – Wände, Böden, Höhenlinien, Diverse und Dicken-Gruppen; die Ebenennamen bleiben. Eigene Farben: Teilenummern und Materialdicke-Schrift grau (8), Plattenrand und Name blau (5), CHECK-Teile gelb (2). Nur im DXF, in Rhino bleiben die Platten farbig. Gilt für „Export DXF …“ im Create-Tab und für LaserPlateDXF.\n\nVon mir dazu festgelegt (unbestätigt): zu große und fehlerhafte Teile (FAILED) magenta (6) statt rot, sonst würden sie mitgeschnitten; die Marke „CHECKED“ eines vorher gewählten Teils schreibt LaserPlateDXF nicht mehr (der Create-Export tat das nie).\n\nIn Rhino 9 geprüft: beide Exporte geschrieben und die Farben aus den Dateien gelesen.\n\nVon Claude in Rhino 9 geprüft (17.11.2026, eigene Instanz, Entwickler-Build): Create-Export und LaserPlateDXF neu geschrieben und gelesen: Schnitt-Ebenen 1, NUMBERS und THICKNESS 8, PLATE_BORDER 5, AMBIGUOUS 2, FAILED 6 – in beiden gleich; im Modell weiter Wände rot, Böden blau, CHECKED gelb. LaserPlateDXF schreibt keinen Plattennamen (schon vor den Farben nicht); der Name steht nur im Create-Export. Offen für dich: Schritt 6 in der Laser-Software und meine Wahl magenta für FAILED.\n\nFür die Laser-Software (05.12.2026): Die Dateien und eine Anleitung mit Vergleichsbildern liegen in „Plugins Rhino\\Testdateien\\Laser-Software 05_12_26“ – „Anleitung.html“ öffnen, beide DXF laden und vergleichen. Gemacht aus der festen Testdatei „Plugins Rhino\\Testdateien\\Laser Create Test.3dm“.\nLaser-Software: von dir am 05.12.2026 mit den beiden DXF aus der Testdatei geprüft – alles passt.",
+    "stage": "getestet",
     "kind": "funktion",
     "built": "Laser Create 1.0.0-test, 17.11.2026",
     "tests": [
@@ -4376,12 +4329,12 @@
       },
       {
         "text": "In der Laser-Software: Datei laden → alle Schnitte liegen auf einer Farbe, die Gravuren auf einer anderen.",
-        "done": false
+        "done": true
       }
     ],
     "created": "2026-11-15T23:14:04.1147831+01:00",
-    "changed": "2026-11-17T10:31:06.768944+01:00",
-    "stageAt": "2026-11-17T03:14:35.9122012+01:00"
+    "changed": "2026-12-08T14:58:00.2177278+01:00",
+    "stageAt": "2026-12-08T14:58:00.2177259+01:00"
   },
   {
     "id": "r31a2d213",
@@ -4719,12 +4672,987 @@
       },
       {
         "text": "Pi-Melder: in /etc/melder/melder.json bei products „Site Create“ ergänzen und install.sh laufen lassen (sudo, dein Terminal) – danach nennt die Push-Nachricht das Produkt wieder.",
-        "done": false
+        "done": true
       }
     ],
     "source": "Markenname im Chat, 19.11.2026 (Auswahl-Dialoge)",
     "created": "2026-11-19T02:02:31.7299085+01:00",
-    "changed": "2026-11-19T02:02:31.7299085+01:00",
+    "changed": "2026-11-19T02:41:41.1493509+01:00",
     "stageAt": "2026-11-19T02:02:31.7302184+01:00"
+  },
+  {
+    "id": "r3bc05c27",
+    "project": "rhinokit",
+    "title": "Goldocker in den Plugins: Panels, Dialoge, Symbole",
+    "note": "Das Laser-Orange ist durch Goldocker ersetzt – in RhinoKit (Theme.cs, WpfXaml.cs), also in allen fünf Plugins: hell #C2862F, im dunklen Rhino eine Stufe heller #CD8F37, Hover und Gedrückt mit denselben Stufen wie vorher, Text-Tinte #95651F (wie die Website) bzw. #E8A549, Auswahlfläche #FAEFE2 / #382D1F. Knopfschrift bleibt dunkel (5,7 : 1 hell, 6,4 : 1 dunkel). Die Symbole von Laser Create und Site Create sind neu erzeugt (make_icons.ps1, Gold #B47B26 hell / #D49439 dunkel, .rui neu) – der Diff zeigt nur Farben. Bewusst noch orange: die Farben im Viewport (Plattenvorschau, Prüfen, Site-Create-Gebäude, ArchLibrary-Auswahl). Geprüft: alle Plugins bauen, Laser-Panel in Rhino 9 (dunkel) zeigt den Knopf in #CD8F37.",
+    "stage": "gebaut",
+    "kind": "funktion",
+    "built": "Goldocker, 19.11.2026",
+    "tests": [
+      {
+        "text": "Rhino starten, Laser-Panel öffnen und einen Layer zuweisen: der Knopf „Create plates“ ist gold mit dunkler Schrift.",
+        "done": false
+      },
+      {
+        "text": "Gewählte Optionen und Häkchen in den Panels (Laser Create, Site Create, AutoDim, SectionKit, ArchLibrary) sind gold statt orange.",
+        "done": false
+      },
+      {
+        "text": "Dialog „Visible sides …“ im Laser-Panel: Auswahl und Hauptknopf in Gold.",
+        "done": false
+      },
+      {
+        "text": "Rhino im anderen Modus (hell bzw. dunkel) starten: das Gold bleibt gut lesbar, im dunklen eine Spur heller.",
+        "done": false
+      },
+      {
+        "text": "Werkzeugleisten von Laser Create und Site Create: das Akzent-Element jedes Symbols ist gold. Steht dort noch Orange, hält Rhino seine alte Kopie der Leiste – dann hier als Problem notieren.",
+        "done": false
+      },
+      {
+        "text": "Viewport: Plattenvorschau und Markierungen sind wie besprochen noch orange.",
+        "done": false
+      }
+    ],
+    "source": "Farbkonzept „Ocker für Ochre“ im Chat, 19.11.2026 (Auswahl-Dialog: Website, Panels, Symbole; dunkel etwas heller; jetzt bauen)",
+    "created": "2026-11-19T02:31:12.2946028+01:00",
+    "changed": "2026-11-19T02:31:12.2946028+01:00",
+    "stageAt": "2026-11-19T02:31:12.3010405+01:00"
+  },
+  {
+    "id": "r0e992fc5",
+    "project": "website",
+    "title": "Goldocker auf der Website",
+    "note": "theme.css: Ton #C2862F, Tinte #95651F (Knöpfe mit weißer Schrift 5,1 : 1, Links), Hover #7E5209, Tönung #EFE3D5 – wie auf der Farbseite. Die dunkle Alternative im Kommentar ist mit umgestellt, das Favicon (SVG) auch. Zeichnungen, Häkchen und die Nesting-Vorführung folgen über die Variablen von selbst. Offen: favicon.ico (für die Desktop-Verknüpfung) ist noch aus dem orangen SVG erzeugt.",
+    "stage": "gebaut",
+    "kind": "funktion",
+    "built": "Website, 19.11.2026",
+    "tests": [
+      {
+        "text": "Website im Hub öffnen: „Free trial“ oben und „Start your free trial“ sind gold, die Schrift weiß.",
+        "done": false
+      },
+      {
+        "text": "Startseite: Logo-Zeichen oben links, Schnittlinien und Pfeil in der Zeichnung sind gold.",
+        "done": false
+      },
+      {
+        "text": "Ein Link fahren: er wird dunkler (Hover), nicht orange.",
+        "done": false
+      },
+      {
+        "text": "Tab des Browsers: das Symbol hat ein Gold-Element.",
+        "done": false
+      },
+      {
+        "text": "Seite Laser Create: die Nesting-Vorführung zeichnet ihre Linien in Gold.",
+        "done": false
+      }
+    ],
+    "source": "Farbkonzept „Ocker für Ochre“ im Chat, 19.11.2026",
+    "created": "2026-11-19T02:31:12.3849589+01:00",
+    "changed": "2026-11-19T02:31:12.3849589+01:00",
+    "stageAt": "2026-11-19T02:31:12.3853995+01:00"
+  },
+  {
+    "id": "r21a5cec1",
+    "project": "autodim",
+    "title": "AutoDim braucht einen Code (Suite Teil 2)",
+    "note": "AutoDim prüft jetzt Codes wie Laser Create: Ein Code gilt, wenn er „autodim“ oder „suite“ nennt. AutoDim hat keinen eigenen Schlüssel, Activation.cs trägt nur den Suite-Schlüssel (der Hub schreibt sie). Ohne Code öffnet sich das Panel, aber nichts wird angezeigt oder eingefügt; „Aus“ bleibt frei. Testphase möglich (wie Laser Create). Am Mac vorerst ohne Code.\n\nWichtig für dich: Deine bisherigen Codes nennen nur Laser Create – nach dem Neubau fragt AutoDim auch bei dir nach einem Code. Schritt 3 macht dir einen.\n\nGeprüft in einem eigenen Rhino 9 mit Test-Schlüssel: ohne Code, nur Laser, AutoDim 14 Tage, Suite, abgelaufen; Aktivierungsfenster per Klick, Abbrechen, Code einfügen, Neustart mit „All“ ohne Code. Mit deinem echten Code nicht getestet.",
+    "stage": "gebaut",
+    "kind": "funktion",
+    "built": "Suite Teil 2, 20.11.2026",
+    "tests": [
+      {
+        "text": "In Rhino 9, noch ohne neuen Code: Befehl AutoDim – das Panel öffnet sich. „Selected“ oder „All“ anklicken: Das Fenster „AutoDim – Activation“ kommt mit „Request a free trial“ und „Buy a license“. „Cancel“: Es wird nichts angezeigt.",
+        "done": false
+      },
+      {
+        "text": "In der Befehlszeile AutoDimSelected eingeben: dasselbe Fenster; nach „Cancel“ steht „AutoDim: not activated - nothing is shown.“",
+        "done": false
+      },
+      {
+        "text": "Im Hub unter „Verkauf“ einen Code für „Dieser PC“ erzeugen: Produkt „Ochre Suite“, ohne Ende, als eigener Test.",
+        "done": false,
+        "goto": {
+          "kind": "route",
+          "target": "#/verkauf?feld=code-card&produkt=suite&art=kauf&geraet=dieser-pc",
+          "label": "Code vorbereiten"
+        }
+      },
+      {
+        "text": "In Rhino den Befehl AutoDimActivation, den Code unter „2)“ einfügen, „Activate“: Die Meldung nennt die Freischaltung (bei Suite auch ArchLibrary).",
+        "done": false
+      },
+      {
+        "text": "Im AutoDim-Panel „All“: Die Maße erscheinen. „Als Maße einfügen“ legt echte Bemaßungen an.",
+        "done": false
+      },
+      {
+        "text": "Rhino mit „All“ an schließen und neu starten: Die Maße sind gleich wieder da, ohne Fenster.",
+        "done": false
+      }
+    ],
+    "source": "Deine Nachricht vom 20.11.2026 („sorge dafür, dass Codes nötig sind“), Karte „WICHTIG: Später alle Plugins als ein Bundle“",
+    "created": "2026-11-20T00:26:52.4216738+01:00",
+    "changed": "2026-11-20T00:26:52.4216738+01:00",
+    "stageAt": "2026-11-20T00:26:52.4223645+01:00"
+  },
+  {
+    "id": "r759835d0",
+    "project": "archlibrary",
+    "title": "ArchLibrary: ohne Code nur Vorschau (Suite Teil 2)",
+    "note": "ArchLibrary prüft jetzt Codes: Ein Code gilt, wenn er „archlibrary“ oder „suite“ nennt – ohne Testphase. Ohne Code lässt sich nur der Katalog durchsehen; alle Befehle außer ArchLibrary und ArchActivation öffnen das Aktivierungsfenster (nur „Buy a license“). Das Eigenschaften-Fenster öffnet sich ohne Code nicht von selbst, und Wände werden nicht nachgeschnitten. Kein eigener Schlüssel, Activation.cs trägt nur den Suite-Schlüssel.\n\nAusgelagert aus der Karte „AutoDim braucht einen Code (Suite Teil 2)“ – den Code für diesen PC machst du dort in Schritt 3. Die Schritte 1–3 hier vorher machen.\n\nGeprüft in einem eigenen Rhino 9 mit Test-Schlüssel: Panel ohne Fenster, ArchInsert mit Fenster (ohne Testphase), Abbrechen, mit Code läuft ArchInsert weiter. Mit deinem echten Code nicht getestet.",
+    "stage": "gebaut",
+    "kind": "funktion",
+    "built": "Suite Teil 2, 20.11.2026",
+    "tests": [
+      {
+        "text": "In Rhino 9, noch ohne neuen Code: Befehl ArchLibrary – das Panel öffnet sich ohne Fenster, der Katalog lässt sich durchsehen.",
+        "done": false
+      },
+      {
+        "text": "Im Panel ein Fenster oder eine Tür einsetzen: Das Fenster „ArchLibrary – Activation“ kommt nur mit „Buy a license“, ohne „Request a free trial“. „Cancel“: In der Befehlszeile steht „ArchInsert: nicht aktiviert – Befehl abgebrochen.“",
+        "done": false
+      },
+      {
+        "text": "In einem Modell mit ArchLibrary-Blöcken einen anklicken: Das Eigenschaften-Fenster öffnet sich nicht.",
+        "done": false
+      },
+      {
+        "text": "Nach dem Suite-Code (Karte „AutoDim braucht einen Code“, Schritt 4): Einsetzen klappt wieder, das Eigenschaften-Fenster kommt beim Anklicken, und eine verschobene Tür schneidet ihre Wand neu.",
+        "done": false
+      }
+    ],
+    "source": "Deine Nachricht vom 20.11.2026 („sorge dafür, dass Codes nötig sind“), Karte „WICHTIG: Später alle Plugins als ein Bundle“",
+    "created": "2026-11-20T00:30:00+01:00",
+    "changed": "2026-11-20T00:30:00+01:00",
+    "stageAt": "2026-11-20T00:30:00+01:00"
+  },
+  {
+    "id": "re302c222",
+    "project": "hub",
+    "title": "Hub kennt AutoDim und ArchLibrary als Plugins (Suite Teil 2)",
+    "note": "AutoDim ist jetzt ein Plugin-Projekt (vorher „Extra“), ArchLibrary hat ein eigenes. Beide haben keinen eigenen Schlüssel („suiteOnly“ in projects.json): Der Hub schreibt ihre Activation.cs nur mit dem Suite-Schlüssel, mit Kontakt und Kauf-Schalter, und gibt sie beim Erneuern von Laser Creates Schlüssel mit. Code-Anfragen aus ihren Aktivierungsfenstern erkennen das Produkt. Neu: Knopf „Suite-Schlüssel eintragen“ auf „Schlüssel und Backup“, falls er in einem Plugin fehlt; Release-Prüfung „Kundenpaket festgelegt“ – ArchLibrary bleibt blockiert, bis feststeht, wie die Bibliothek ins Paket kommt. Behoben nebenbei: Der Kauf-Schalter hätte diese Plugins ausgelassen.\n\nGeprüft in einer abgeschotteten Hub-Kopie (38 Prüfungen: Schlüssel, Suite-Schlüssel neu, Kontakt/Kauf-Schalter, Codes, Testphase ArchLibrary abgelehnt, Anfragen-Mails, Releases) und die Schlüssel-Seite im Browser. Dein Hub ist neu gebaut – bitte über die Desktop-Verknüpfung starten.",
+    "stage": "gebaut",
+    "kind": "funktion",
+    "built": "Suite Teil 2, 20.11.2026",
+    "tests": [
+      {
+        "text": "Den Hub über die Desktop-Verknüpfung starten.",
+        "done": false
+      },
+      {
+        "text": "Übersicht: Zu AutoDim und ArchLibrary steht keine rote Schlüssel-Meldung.",
+        "done": false,
+        "goto": {
+          "kind": "route",
+          "target": "#/",
+          "label": "Zur Übersicht"
+        }
+      },
+      {
+        "text": "„Schlüssel und Backup“: AutoDim und ArchLibrary stehen mit „Kein eigener Schlüssel …“ und zwei grünen Haken da, ohne Knopf „Schlüsselpaar erzeugen“.",
+        "done": false,
+        "goto": {
+          "kind": "route",
+          "target": "#/schluessel",
+          "label": "Zu den Schlüsseln"
+        }
+      },
+      {
+        "text": "Unter „Verkauf“ einen Testcode nur für ArchLibrary vorbereiten und erzeugen: Der Hub lehnt ab („hat keine Testphase“).",
+        "done": false,
+        "goto": {
+          "kind": "route",
+          "target": "#/verkauf?feld=code-card&produkt=archlibrary&tage=2&geraet=dieser-pc",
+          "label": "Testcode vorbereiten"
+        }
+      },
+      {
+        "text": "„Releases“: AutoDim und ArchLibrary stehen dort; bei ArchLibrary ist „Kundenpaket festgelegt“ rot.",
+        "done": false,
+        "goto": {
+          "kind": "route",
+          "target": "#/releases",
+          "label": "Zu den Releases"
+        }
+      },
+      {
+        "text": "„Einstellungen“ → AutoDim: Testdauer, Nachfrage und „Läuft bald ab“ lassen sich einstellen.",
+        "done": false,
+        "goto": {
+          "kind": "route",
+          "target": "#/einstellungen?bereich=autodim",
+          "label": "Zu den Einstellungen"
+        }
+      }
+    ],
+    "source": "Deine Nachricht vom 20.11.2026 („sorge dafür, dass Codes nötig sind“), Karte „WICHTIG: Später alle Plugins als ein Bundle“",
+    "created": "2026-11-20T00:30:00+01:00",
+    "changed": "2026-11-20T00:30:00+01:00",
+    "stageAt": "2026-11-20T00:30:00+01:00"
+  },
+  {
+    "id": "r36f3ff6f",
+    "title": "Vermarktung: Konkurrenz, Werkstätten, Zielkunden",
+    "note": "Offene Fragen aus deiner Vermarktungs-Notiz vom 25.09.2026 (der Rest daraus ist gebaut: Hub, Codes mit Ende, Nachfrage-Mails, Verlängern):\n\n1. Konkurrenz: Was bieten andere Laser- und Modellbau-Plugins aktuell? Wie würde ein Student ihr Angebot mit meinem vergleichen – wie sauber und vertrauenswürdig wirkt meins dagegen? Kosten im Vergleich.\n2. Werkstatt zuerst: Mit Claude planen, wie ich eine Modellbau-Werkstatt anschreibe. Deal: Ich erfahre, was sie braucht, sie bekommt Rabatt. Was bringt das Plugin ihren Kunden, was der Werkstatt selbst?\n3. Was müsste das Plugin noch können, damit es für Werkstatt oder Architekturbüro attraktiver ist?\n4. Sind Architekturbüros überhaupt die richtigen Kunden? Wie oft nutzen sie so etwas, und wie am liebsten?\n5. Erstkontakt: Wie bringe ich Kunden dazu, mir zu sagen, was sie brauchen? Was muss der erste Kontakt zeigen, damit Interesse entsteht – und ist das Plugin dafür schon auf dem Stand?\n6. Darstellung: Was ist besonders (Funktionen, Tempo im Vergleich), warum nutzt es ein Student, warum eine Werkstatt oder ein Büro?\n\nVerwandt: Idee „Campus-Lizenz für Modellbau-Werkstätten“, Idee „Schutz gegen Dekompilieren“, die Website „Ochre“.",
+    "stage": "idee",
+    "kind": "funktion",
+    "tests": [],
+    "source": "Deine Notiz „Plan Vermarktung_Verkauf und Hub.md“ (25.09.2026) im alten Ordner „Laser Plugin Rhino“ – übernommen am 20.11.2026",
+    "created": "2026-11-20T01:00:35.8664415+01:00",
+    "changed": "2026-11-20T01:00:35.8664415+01:00",
+    "stageAt": "2026-11-20T01:00:35.8664415+01:00"
+  },
+  {
+    "id": "rd9b0610a",
+    "project": "sectionkit",
+    "title": "SectionKit: beim Start aus, Verschieben wieder flüssig",
+    "note": "SectionKit zeichnete ohne aktive Schnittebene bei jedem einzelnen Objekt alle Ansichten neu, dadurch liefen Verschieben, Kopieren und Löschen stückweise. Jetzt wird gebündelt und ohne Schnittebene gar nicht neu gezeichnet. SectionKit ist bei jedem Rhino-Start aus und zeigt beim ersten Einschalten einmal einen Hinweis. Im Labor ohne Fenster geprüft (304/304), in echtem Rhino noch nicht.",
+    "stage": "gebaut",
+    "kind": "funktion",
+    "built": "SectionKit 0.5.2-test, 23.11.2026",
+    "tests": [
+      {
+        "text": "In Rhino: Rhino neu starten, Panel SectionKit öffnen → der Schalter oben steht auf Aus.",
+        "done": false
+      },
+      {
+        "text": "In Rhino: Panel SectionKit → Schalter einschalten → der Hinweis „SectionKit einschalten?“ erscheint. „Abbrechen“ → der Schalter bleibt aus.",
+        "done": false
+      },
+      {
+        "text": "In Rhino: Panel SectionKit → noch einmal einschalten → der Hinweis kommt wieder. „Einschalten“ → SectionKit ist an.",
+        "done": false
+      },
+      {
+        "text": "In Rhino: SectionKit an, keine Schnittebene aktiv → eine große Gruppe verschieben, kopieren und löschen: alles läuft in einem Zug.",
+        "done": false
+      },
+      {
+        "text": "In Rhino: Eine Schnittebene setzen und ein geschnittenes Objekt verschieben → die Schnittfläche folgt, die Gruppe bewegt sich in einem Zug.",
+        "done": false
+      },
+      {
+        "text": "In Rhino: Panel SectionKit → aus- und wieder einschalten → der Hinweis kommt nicht mehr.",
+        "done": false
+      },
+      {
+        "text": "In Rhino: Rhino neu starten → SectionKit ist wieder aus, beim Einschalten kommt kein Hinweis.",
+        "done": false
+      }
+    ],
+    "source": "Deine Meldung vom 23.11.2026: Bewegen, Löschen und Kopieren liefen seit ein paar Tagen stückweise, mit SectionKit aus wieder normal. Per Dialog entschieden: bei jedem Start aus, Hinweis mit Bestätigen/Abbrechen, Ursache mitbeheben, nur ohne Fenster testen.",
+    "created": "2026-11-23T16:18:58.3094378+01:00",
+    "changed": "2026-11-23T16:20:16.0473892+01:00",
+    "stageAt": "2026-11-23T16:20:16.0473877+01:00"
+  },
+  {
+    "id": "r8149dfba",
+    "project": "laser",
+    "title": "Gravurlinien im Modell",
+    "note": "Linien werden graviert statt geschnitten. Eine Gravurlinie ist eine normale Rhino-Kurve auf der Ebene „Laser Engrave“ und gehört zu dem Teil, auf dessen Fläche sie liegt.\n\n• Befehl LaserEngrave, Knopf „Engrave …“ in beiden Reitern des Panels und in der Symbolleiste.\n• Die gravierte Seite liegt oben; Linien auf beiden Seiten meldet LaserInspect.\n• Linien enden am Umriss und an Öffnungen; was auf einer Schnittkante liegt, fällt weg. Nummern weichen aus.\n• Wand und Linien werden gruppiert.\n• Gruppen (dein Wunsch, 01.12.2026): Beim Auswählen im Modell nimmt ein Klick auf eine Linie oder einen Text die ganze Gruppe mit. Auf den Platten zählt weiter jeder Klick für sich – eine Öffnung ist eine Öffnung, nicht das ganze Teil.\n• Nebenbei behoben: Der Entwickler-Build ließ sich seit der Suite-Umstellung nicht mehr bauen (DevelopForm.cs).\n\nZum Testen passt LaserDevelop → Test → „House with windows“ (Entwickler-Build) oder eine eigene Wand mit Öffnung; „Cut at“ passend einstellen.\n\nVon Claude in einer eigenen Rhino-9-Instanz geprüft (01.12.2026, 182 Prüfungen): Lage, Länge und Spiegelung der Linien auf Vorder- und Rückseite, Extrusion, Fläche, Volumen, gebogene Wand, Höhenschichten, Schnittebene, Meter-Datei, Update, DXF, Strg+Z. Danach der fertige Build im echten Plugin (über die Befehlszeile): LaserEngrave im Modell und auf der Platte, Frage nach der Fläche, InModel umschalten (Schalter in beiden Reitern springt mit), Combine, Update danach, LaserMovePlate, Strg+Z und Wiederholen. Im Build (2) auch mit Klicks im echten Befehl: Panel-Knopf, Gruppe, Strg+Klick, Auswahlfenster, Frage nach der Fläche, Kante einer Öffnung, Öffnung auf der Platte hin und zurück. Nicht geprüft: die Laser-Software.\n\nGefunden am 05.12.2026 beim Bau der Testdatei: Ist eine Linie quer über eine Öffnung oder über den Wandrand hinaus die einzige Linie einer Wand, wird sie nicht graviert (Wand A2 in „Testdateien\\Laser Create Test.3dm“). Die Vorprüfung verlangte, dass die ganze Linie auf der Wand liegt. Behoben am 05.12.2026 (Build 05.12.2026): Eine Linie zählt, wenn ein Teil von ihr auf der Wand liegt und sie ganz in deren Ebene bleibt; LaserEngrave fragt dann auch nicht mehr nach der Fläche. Im Labor geprüft (neuer Test + alle bisherigen, 191/191) und in der Testdatei: A2 trägt ihre Linie in zwei Stücken. Prüfst du mit Schritt 4.",
+    "stage": "gebaut",
+    "kind": "funktion",
+    "built": "Build 05.12.2026",
+    "tests": [
+      {
+        "text": "Im Modell auf eine Wandfläche ein Fenster zeichnen (Rechteck mit Objektfang), auswählen und im Laser-Panel „Engrave …“ klicken: Die Linien werden violett, liegen auf der Ebene „Laser Engrave“ und sind mit der Wand gruppiert.",
+        "done": false
+      },
+      {
+        "text": "Ein Rechteck vor der Wand zeichnen (nicht auf ihr) und „Engrave …“ klicken: Rhino bittet um die Fläche. Wand anklicken – das Rechteck liegt danach auf ihr.",
+        "done": false
+      },
+      {
+        "text": "Im Laser-Panel, Reiter Create: „Create plates“. Auf der Platte liegen die Linien violett im Teil, im Fenster „Done“ steht die Zeile „Engraved“. Die Wand liegt so, wie man sie von der gravierten Seite sieht.",
+        "done": false
+      },
+      {
+        "text": "Eine Linie über den Wandrand hinaus und eine quer über eine Öffnung zeichnen, „Engrave …“, Platten neu: Sie enden am Rand bzw. an der Öffnung.",
+        "done": false
+      },
+      {
+        "text": "Auf Vorder- und Rückseite derselben Wand eine Linie gravieren, Platten neu: LaserInspect zählt das Teil als „needs a look“ und nennt den Grund.",
+        "done": false
+      },
+      {
+        "text": "Ein Gebäude auf einer Volumes-Ebene: ein Band rundherum zeichnen, „Engrave …“, Platten neu – jede Wand trägt ihr Stück.",
+        "done": false
+      },
+      {
+        "text": "Im Modell drei Linien gruppieren (Group). LaserEngrave starten, ohne vorher auszuwählen, und eine davon anklicken: Alle drei sind gewählt, die Befehlszeile zählt „3 selected“. Strg+Klick auf eine der Linien nimmt die ganze Gruppe wieder heraus. Danach auf der Platte eine Öffnung anklicken: Nur die Öffnung ist gewählt. Enter graviert.",
+        "done": false
+      }
+    ],
+    "source": "Claudes Vorschläge, Stand v44",
+    "created": "2026-09-24T12:00:00+02:00",
+    "changed": "2026-12-05T14:30:45.7965914+01:00",
+    "stageAt": "2026-12-01T04:00:09.0430092+01:00"
+  },
+  {
+    "id": "r8f12cd3d",
+    "project": "laser",
+    "title": "Gravurlinien auf den Platten und der Schalter „In model“",
+    "note": "Direkt auf der Platte in ein Teil zeichnen und „Engrave …“ klicken. Der Schalter „In model“ neben dem Knopf (und als Option InModel in der Befehlszeile, derselbe Wert, wird gemerkt) entscheidet, wo die Linie lebt:\n• An: Sie entsteht auch an der Wand im Modell (violett) und kommt mit jedem Update wieder.\n• Aus: Nur diese Platte kennt sie (rosa). Update und Combine behalten sie, solange die Wand unverändert ist; sonst legt das Update sie mit der Teilnummer unter die Platten (Ebene „Loose Engraving“) und meldet es.\n• Nachträglich umschalten: Linien auf der Platte wählen, Schalter umlegen, nochmal „Engrave …“.\n• Gewölbte Wände: Es gibt keinen Rückweg, die Linie bleibt rosa und der Befehl sagt es.\n\nZum Testen passt LaserDevelop → Test → „House with windows“ (Entwickler-Build) oder eine eigene Wand mit Öffnung; „Cut at“ passend einstellen.\n\nVon Claude in einer eigenen Rhino-9-Instanz geprüft (01.12.2026, 182 Prüfungen): Lage, Länge und Spiegelung der Linien auf Vorder- und Rückseite, Extrusion, Fläche, Volumen, gebogene Wand, Höhenschichten, Schnittebene, Meter-Datei, Update, DXF, Strg+Z. Danach der fertige Build im echten Plugin (über die Befehlszeile): LaserEngrave im Modell und auf der Platte, Frage nach der Fläche, InModel umschalten (Schalter in beiden Reitern springt mit), Combine, Update danach, LaserMovePlate, Strg+Z und Wiederholen. Im Build (2) auch mit Klicks im echten Befehl: Panel-Knopf, Gruppe, Strg+Klick, Auswahlfenster, Frage nach der Fläche, Kante einer Öffnung, Öffnung auf der Platte hin und zurück. Nicht geprüft: die Laser-Software.",
+    "stage": "gebaut",
+    "kind": "funktion",
+    "built": "Build 01.12.2026 (2)",
+    "tests": [
+      {
+        "text": "Im Laser-Panel „In model“ an. In der Top-Ansicht ein Rechteck in ein Teil auf der Platte zeichnen, auswählen, „Engrave …“: Es wird violett, und an der Wand im Modell erscheint dasselbe Rechteck an derselben Stelle. Kein Kreispfeil im Reiter Plates.",
+        "done": false
+      },
+      {
+        "text": "Die Linie im Modell verschieben: Der Satz meldet „changed“, der Kreispfeil legt sie auf der Platte an die neue Stelle.",
+        "done": false
+      },
+      {
+        "text": "„In model“ aus, ein zweites Rechteck auf der Platte gravieren: Es ist rosa, im Modell passiert nichts. Kreispfeil bzw. Update: Es ist noch da.",
+        "done": false
+      },
+      {
+        "text": "Die rosa Linie wählen, „In model“ an, „Engrave …“: Sie wird violett und steht an der Wand. Schalter aus, nochmal „Engrave …“: Sie ist wieder rosa und im Modell weg.",
+        "done": false
+      },
+      {
+        "text": "Mit einer rosa Linie auf der Platte die Wand im Modell länger machen, Update: Die Linie liegt mit „Part …“ unter den Platten, das Fenster „Done“ meldet es.",
+        "done": false
+      },
+      {
+        "text": "Text in ein Teil setzen, das mit der Rückseite oben liegt, „Engrave …“: Der Text ist im Modell auf der Rückseite richtig herum lesbar.",
+        "done": false
+      },
+      {
+        "text": "In der Befehlszeile LaserEngrave tippen, InModel umschalten: Der Schalter im Panel springt mit.",
+        "done": false
+      }
+    ],
+    "source": "Ausgelagert aus „Gravurlinien im Modell“ (01.12.2026), damit das Testen leichter fällt",
+    "created": "2026-12-01T04:00:09.0625765+01:00",
+    "changed": "2026-12-01T05:13:02.2461443+01:00",
+    "stageAt": "2026-12-01T04:00:09.0632159+01:00"
+  },
+  {
+    "id": "r01e23afa",
+    "project": "laser",
+    "title": "Gravurlinien: Öffnungen umschalten, Texte, Klebehilfe",
+    "note": "• Öffnung umschalten: Eine Öffnung, die von einer Gravurlinie ganz umrandet ist, wird graviert statt geschnitten. Auf der Platte (oder im Modell an einer Kante) anklicken legt die Linie an, nochmal anklicken nimmt sie weg. Steckt ein anderes Teil in der Öffnung, ändert sich die Platte erst mit dem Update.\n• Rhino-Texte werden mitgraviert, als Umrisse der Buchstaben.\n• Klebehilfe: Create, Abschnitt Output, „Engrave the outline of the next layer“ – jede Höhenschicht trägt den Umriss der nächsten, 0,5 mm nach innen.\n• Linien auf dem Gelände (z. B. Straßen, von oben projiziert) verteilen sich auf die Höhenschichten.\n\nZum Testen passt LaserDevelop → Test → „House with windows“ (Entwickler-Build) oder eine eigene Wand mit Öffnung; „Cut at“ passend einstellen.\n\nVon Claude in einer eigenen Rhino-9-Instanz geprüft (01.12.2026, 182 Prüfungen): Lage, Länge und Spiegelung der Linien auf Vorder- und Rückseite, Extrusion, Fläche, Volumen, gebogene Wand, Höhenschichten, Schnittebene, Meter-Datei, Update, DXF, Strg+Z. Danach der fertige Build im echten Plugin (über die Befehlszeile): LaserEngrave im Modell und auf der Platte, Frage nach der Fläche, InModel umschalten (Schalter in beiden Reitern springt mit), Combine, Update danach, LaserMovePlate, Strg+Z und Wiederholen. Im Build (2) auch mit Klicks im echten Befehl: Panel-Knopf, Gruppe, Strg+Klick, Auswahlfenster, Frage nach der Fläche, Kante einer Öffnung, Öffnung auf der Platte hin und zurück. Nicht geprüft: die Laser-Software.",
+    "stage": "gebaut",
+    "kind": "funktion",
+    "built": "Build 01.12.2026 (2)",
+    "tests": [
+      {
+        "text": "LaserEngrave starten und auf der Platte eine Fensteröffnung anklicken, Enter: Sie wird violett, im Modell läuft eine Linie um die Öffnung.",
+        "done": false
+      },
+      {
+        "text": "LaserEngrave nochmal auf dieselbe Öffnung: Sie wird wieder geschnitten, die Linie im Modell ist weg.",
+        "done": false
+      },
+      {
+        "text": "Im Modell bei LaserEngrave eine Kante der Öffnung anklicken, Enter, Platten neu: Die Öffnung ist graviert, „Done“ sagt „1 opening instead of cut“.",
+        "done": false
+      },
+      {
+        "text": "Mit Optimal eine kleine Wand in eine große Öffnung nesten lassen und die Öffnung umschalten: Der Befehl sagt, dass ein Teil darin liegt; nach dem Update liegt es woanders.",
+        "done": false
+      },
+      {
+        "text": "Einen Text auf eine Wand setzen, „Engrave …“, Platten neu: Er steht gleich groß (im Maßstab) und lesbar im Teil.",
+        "done": false
+      },
+      {
+        "text": "Ein Gelände auf einer Contour-Ebene, im Reiter Create unter Output „Engrave the outline of the next layer“ an, „Create plates“: Jede Schicht außer der obersten trägt den Umriss der nächsten.",
+        "done": false
+      },
+      {
+        "text": "Eine Kurve über dem Gelände zeichnen, „Engrave …“, Gelände anklicken, Platten neu: Sie liegt verteilt auf den Schichten.",
+        "done": false
+      }
+    ],
+    "source": "Ausgelagert aus „Gravurlinien im Modell“ (01.12.2026), damit das Testen leichter fällt",
+    "created": "2026-12-01T04:00:09.0854207+01:00",
+    "changed": "2026-12-01T05:13:02.2663834+01:00",
+    "stageAt": "2026-12-01T04:00:09.0856132+01:00"
+  },
+  {
+    "id": "r15488549",
+    "project": "laser",
+    "title": "Gravurlinien: DXF, Update und Combine",
+    "note": "• DXF: eigene Ebene ENGRAVE in Grün (3), getrennt von den grauen Nummern – beim Export aus Create und aus dem Reiter Plates.\n• Wird eine Linie gezeichnet, verschoben oder gelöscht, meldet der Reiter Plates den Satz als nicht mehr aktuell; der Kreispfeil baut ihn neu. Das Nesting ändert sich durch Linien nicht.\n• Combine, LaserMovePlate und „als geschnitten markieren“ nehmen die Linien mit.\n• Die Vorschau-Karten im Reiter Plates zeigen die Linien.\n\nZum Testen passt LaserDevelop → Test → „House with windows“ (Entwickler-Build) oder eine eigene Wand mit Öffnung; „Cut at“ passend einstellen.\n\nVon Claude in einer eigenen Rhino-9-Instanz geprüft (01.12.2026, 182 Prüfungen): Lage, Länge und Spiegelung der Linien auf Vorder- und Rückseite, Extrusion, Fläche, Volumen, gebogene Wand, Höhenschichten, Schnittebene, Meter-Datei, Update, DXF, Strg+Z. Danach der fertige Build im echten Plugin (über die Befehlszeile): LaserEngrave im Modell und auf der Platte, Frage nach der Fläche, InModel umschalten (Schalter in beiden Reitern springt mit), Combine, Update danach, LaserMovePlate, Strg+Z und Wiederholen. Im Build (2) auch mit Klicks im echten Befehl: Panel-Knopf, Gruppe, Strg+Klick, Auswahlfenster, Frage nach der Fläche, Kante einer Öffnung, Öffnung auf der Platte hin und zurück. Nicht geprüft: die Laser-Software.\n\nFür die Laser-Software (05.12.2026): Die Dateien und eine Anleitung mit Vergleichsbildern liegen in „Plugins Rhino\\Testdateien\\Laser-Software 05_12_26“ – „Anleitung.html“ öffnen, beide DXF laden und vergleichen. Gemacht aus der festen Testdatei „Plugins Rhino\\Testdateien\\Laser Create Test.3dm“.\nLaser-Software: von dir am 05.12.2026 mit den beiden DXF aus der Testdatei geprüft – alles passt.",
+    "stage": "gebaut",
+    "kind": "funktion",
+    "built": "Build 01.12.2026 (2)",
+    "tests": [
+      {
+        "text": "Im Laser-Panel, Reiter Plates: „Export DXF“. In der Laser-Software: Schnitte rot, Nummern grau, Gravurlinien grün auf ENGRAVE.",
+        "done": true
+      },
+      {
+        "text": "Im Reiter Create „Export DXF …“: dasselbe.",
+        "done": true
+      },
+      {
+        "text": "Im Reiter Plates zwei Sätze mit Gravurlinien per Combine zusammenlegen: Die Linien liegen wieder in ihren Teilen, violette bleiben violett, rosa rosa.",
+        "done": false
+      },
+      {
+        "text": "LaserMovePlate auf eine Platte mit Gravurlinien: Sie wandern mit.",
+        "done": false
+      },
+      {
+        "text": "Eine Platte auf der Karte als „Cut“ markieren und DXF exportieren: Auch ihre Gravurlinien fehlen in der Datei.",
+        "done": false
+      },
+      {
+        "text": "LaserInspect: eine Gravurlinie auf der Platte anklicken – das Teil wird gewählt, „Visible side“ nennt „the side with the engraving lines“.",
+        "done": false
+      }
+    ],
+    "source": "Ausgelagert aus „Gravurlinien im Modell“ (01.12.2026), damit das Testen leichter fällt",
+    "created": "2026-12-01T04:00:09.1121053+01:00",
+    "changed": "2026-12-05T14:20:52.5597456+01:00",
+    "stageAt": "2026-12-01T04:00:09.1123089+01:00"
+  },
+  {
+    "id": "rf1a90929",
+    "project": "laser",
+    "title": "Bodenplatte: ungenaue Modelle",
+    "note": "Ausgelagert aus „Bodenplatte: Umrisse der Objekte als Gravur“. Dein Hinweis: Modelle sind nicht immer genau – ein Teil sitzt nicht ganz auf oder steckt teilweise in der Bodenplatte. Dein Nachtrag vom 03.12.2026: Steckt ein Teil nur teilweise in der Bodenplatte, wird die ganze untere Fläche genommen.\n\nSo gebaut:\n• Ein Objekt zählt, wenn es in der Draufsicht über der Bodenplatte liegt, oben aus ihr herausragt und sein tiefster Punkt höchstens 1 mm (auf dem Blatt; bei 1:100 also 100 mm im Modell) über ihr schwebt – gleich, wie tief es in der Platte steckt.\n• Der Umriss ist immer die ganze untere Fläche: alle Flächen, die unten nach unten schauen, senkrecht auf die Oberseite gelegt. Auch bei einem Gebäude, das sich nach oben verjüngt, oder einem schräg gestellten, das auf einer Seite in der Platte steckt und auf der anderen schwebt. Nur wo es keine untere Fläche gibt (eine Wand aus einer einzelnen Fläche), wird knapp über der Aufstandsstelle geschnitten.\n• Bis 0,1 mm Abweichung gilt als genau. Was abweicht, ist im Create-Tab rot mit „x mm above“ / „x mm in it“, und die Zusammenfassung nennt die Teile mit Nummer.\n• Die 1 mm lassen sich im Entwickler-Build (Hub: „Entwickler-Build“) mit LaserDevelop „Base plate: floating up to“ ändern.\n\nVon Claude in Rhino 9 geprüft (03.12.2026): schwebend 0,5 mm (rot, zählt), schwebend 3 mm (fällt heraus), 1,5 mm eingesunken, verjüngtes Haus 2 mm eingesunken und schräges Haus (1,74 mm in der Platte) – beide mit der ganzen Grundfläche; dazu ein nach innen orientierter Körper und ein aus Einzelflächen gefügter Quader mit umgedrehten Flächen.\n\nVon Claude am 05.12.2026 in Rhino 9 geprüft (Build 05.12.2026, Testdatei-Kopie): rot mit „0.5 mm above“ / „1.5 mm in it“, auf 3 mm gehoben zählt es nicht mehr, verjüngter Bau (B5) und schräges Haus (B6) bekommen ihre ganze Grundfläche, Warnung mit Teilnummern 16 und 21 = die beiden ungenauen Häuser.",
+    "stage": "getestet",
+    "kind": "funktion",
+    "built": "Laser Create 1.0.0-test, 03.12.2026",
+    "tests": [
+      {
+        "text": "In Rhino: eine Szene mit Bodenplatte wie auf der Karte „Bodenplatte: Umrisse der Objekte als Gravur“; im Laser-Panel, Reiter „Create“ ist sie gewählt. Maßstab z. B. 1:100.",
+        "done": true
+      },
+      {
+        "text": "In Rhino ein Haus 0,5 mm auf dem Blatt (bei 1:100: 50 mm) über die Bodenplatte heben: Im Create-Tab steht „1 not exactly – red in the view“, in der Ansicht ist der Umriss rot mit „0.5 mm above“.",
+        "done": true
+      },
+      {
+        "text": "In Rhino das Haus auf 3 mm (300 mm) heben: Es bekommt keinen Umriss mehr und zählt nicht mehr in der Zeile.",
+        "done": true
+      },
+      {
+        "text": "In Rhino ein Haus 1,5 mm (150 mm) tief in die Bodenplatte schieben: rot mit „1.5 mm in it“, der Umriss ist seine ganze Grundfläche.",
+        "done": true
+      },
+      {
+        "text": "In Rhino ein Gebäude, das sich nach oben verjüngt, oder ein schräg gedrehtes Haus teilweise in die Bodenplatte stecken: Der Umriss ist die ganze untere Fläche, nicht nur der Teil, der in der Platte steckt.",
+        "done": true
+      },
+      {
+        "text": "Im Create-Tab „Create plates“: Die Warnung der Zusammenfassung nennt die Teile mit Nummer, z. B. „part 3 floats above it (… 0.5 mm on the sheet); part 9 sticks into it (… 1.5 mm on the sheet)“.",
+        "done": true
+      },
+      {
+        "text": "In Rhino mit LaserInspect die genannten Nummern anklicken: Es sind die Teile der ungenauen Objekte.",
+        "done": true
+      }
+    ],
+    "source": "Wunsch im Chat, 03.12.2026",
+    "created": "2026-12-03T01:11:33.2979821+01:00",
+    "changed": "2026-12-08T14:58:10.5033106+01:00",
+    "stageAt": "2026-12-08T14:58:10.5033089+01:00"
+  },
+  {
+    "id": "reca648ab",
+    "project": "laser",
+    "title": "Bodenplatte: Update, Combine, DXF",
+    "note": "Ausgelagert aus „Bodenplatte: Umrisse der Objekte als Gravur“. Die Umrisse liegen nur auf den Platten und werden bei jedem Update neu berechnet; ein verschobenes, geändertes oder gelöschtes Objekt, das auf der Bodenplatte steht, macht den Satz veraltet. Update macht die Bodenplatte wieder zur Bodenplatte, Combine trägt die Umrisse mit, im DXF liegen sie auf ENGRAVE wie jede Gravur.\n\nVon Claude in Rhino 9 geprüft (03.12.2026): Haus verschoben → „1 object changed since“; Update → Bodenplatte behält ihre Nummer, nur der Umriss des Hauses wandert; zwei Sätze mit je einer Bodenplatte kombiniert → beide behalten ihre Umrisse. Nebenbei behoben: Die Zusammenfassung von Combine zählte die Umrisse als „Engraved: 14 lines“ – jetzt eigene Zeile „Base plate: 2 plates · 6 outlines engraved“.\n\nFür die Laser-Software (05.12.2026): Die Dateien und eine Anleitung mit Vergleichsbildern liegen in „Plugins Rhino\\Testdateien\\Laser-Software 05_12_26“ – „Anleitung.html“ öffnen, beide DXF laden und vergleichen. Gemacht aus der festen Testdatei „Plugins Rhino\\Testdateien\\Laser Create Test.3dm“.\nLaser-Software: von dir am 05.12.2026 mit den beiden DXF aus der Testdatei geprüft – alles passt.\n\nVon Claude am 05.12.2026 in Rhino 9 geprüft (Build 05.12.2026, Testdatei-Kopie): verschoben → „changed since“, Update: Bodenplatte behält Nr. 31, Umriss 10 mm mitgewandert; Combine zweier Sätze: „Base plate: 2 plates · 8 outlines engraved“, je 4 Umrisse; auf der Böden-Ebene 3 mm: einmal und in 3 mm geschnitten.",
+    "stage": "getestet",
+    "kind": "funktion",
+    "built": "Laser Create 1.0.0-test, 03.12.2026",
+    "tests": [
+      {
+        "text": "Laser-Panel, Reiter „Create“: einen Satz mit Bodenplatte erzeugen („Create plates“).",
+        "done": true
+      },
+      {
+        "text": "In Rhino ein Haus verschieben, das auf der Bodenplatte steht: Im Reiter „Plates“ meldet der Satz „1 object changed since“.",
+        "done": true
+      },
+      {
+        "text": "Reiter „Plates“, beim Satz „Update“: Die Bodenplatte behält ihre Nummer, der Umriss des Hauses ist mitgewandert, der Satz ist nicht mehr veraltet.",
+        "done": true
+      },
+      {
+        "text": "Reiter „Create“: einen zweiten Satz mit anderem Namen erzeugen. Dann im Reiter „Plates“ eine Platte jedes Satzes markieren und „Combine“: Beide Bodenplatten tragen ihre Umrisse; die Zusammenfassung sagt „Base plate: 2 plates · N outlines engraved“.",
+        "done": true
+      },
+      {
+        "text": "Reiter „Plates“: „Export DXF“ und die Datei öffnen: Die Umrisse liegen auf der Ebene ENGRAVE.",
+        "done": true
+      },
+      {
+        "text": "In Rhino die Bodenplatte auf eine Ebene legen, die im Create-Tab unter „Floors“ mit 3 mm steht: Die Zeile sagt kein „cut as a floor“ mehr, die Bodenplatte wird in 3 mm und nur einmal geschnitten.",
+        "done": true
+      }
+    ],
+    "source": "Wunsch im Chat, 03.12.2026",
+    "created": "2026-12-03T01:11:33.3260585+01:00",
+    "changed": "2026-12-08T14:58:12.033954+01:00",
+    "stageAt": "2026-12-08T14:58:12.033952+01:00"
+  },
+  {
+    "id": "r128dbbee",
+    "project": "laser",
+    "title": "Zugeordnet: blass im Modell, Schalter",
+    "note": "Ausgelagert aus der Karte „Zugeordnet: Teile auf der Platte markieren“ – dort steht, wie man markiert. Ein ganz zugeordnetes Objekt wird durchscheinend gezeichnet. Von einem nur teilweise zugeordneten Objekt bekommt der zugeordnete Teil eine blasse Abdeckung: die Fläche (z. B. das Dach) oder die Contour-Schicht in ihrer Dicke. Schalter „Show assigned in model“ im Reiter „Plates“, je Datei gemerkt. Nur Anzeige, das Modell bleibt unverändert.\n\nGebaut am 03.12.2026 und in Rhino 9 geprüft (Bilder aus einer eigenen Instanz). Dabei behoben: Rhino 9 zeichnete seine eigene Fläche über die Abdeckung, das Dach blieb dunkelrot. Die Abdeckung rückt jetzt 2 Pixel zur Kamera, so wie die Schnittflächen bei SectionKit.\n\nVon mir festgelegt (unbestätigt): Ein ausgewähltes Objekt zeichnet Rhino normal. Hat ein Objekt Teile in zwei Sätzen und ist nur einer davon markiert, gilt es als teilweise zugeordnet.\n\nVon Claude am 05.12.2026 in Rhino 9 geprüft (Build 05.12.2026, Testdatei-Kopie, Bilder per ViewCapture): Wand A1 ganz markiert → durchscheinend mit zarten Kanten; Dach von B3 → blasse Abdeckung mit hellem Rand, Wände normal; Gelände-Schicht als blasse Scheibe; A1 angeklickt → normal, nach Abwählen wieder durchscheinend; Schalter aus → alles normal; gespeichert, neu geöffnet → Schalter aus, eingeschaltet → blass zurück. FEHLER Schritt 6 (Wireframe): Wand und Dach haben blasse Kanten, die markierte Gelände-Schicht nicht – sie ist ein geschlossener Körper, und AssignedConduit nimmt nur offene Kanten (DuplicateNakedEdgeCurves), darum war sie in Wireframe unsichtbar. Behoben am 05.12.2026 (Build 05.12.2026 (2)): Die Abdeckung zeichnet jetzt alle Kanten, an denen Flächen nicht glatt ineinander übergehen – bei einer Schicht oberer und unterer Rand, ohne die Naht der Seitenfläche; in Shaded hat sie dadurch wie das Dach einen hellen Rand. In Rhino 9 an einer Kopie der Testdatei geprüft (Schicht 8 des Hügels und Dach von B3 markiert, Bilder in Wireframe und Shaded).\n\nSchritt 3 am 08.12.2026 deutlicher formuliert (die Frage war: Zeichnet Rhino seine eigene Dachfläche stellenweise über die blasse Schicht?). Von Claude in Rhino 9 geprüft (Build 08.12.2026, Testdatei-Kopie): Dach eines Hauses markiert, in Shaded aus 8 Blickwinkeln aufgenommen, auch fast waagrecht: überall gleichmäßig blass mit hellem Rand, keine Streifen. Echtes Ziehen mit der Maus nicht – wenn es bei dir doch blinkt, Häkchen wieder weg.",
+    "stage": "gebaut",
+    "kind": "funktion",
+    "built": "Build 08.12.2026 (2)",
+    "tests": [
+      {
+        "text": "In LaserInspect markieren wie auf der Karte „Zugeordnet: Teile auf der Platte markieren“: alle Teile einer Wand, nur das Dach eines Volumens und eine Schicht eines Contour-Geländes.",
+        "done": true
+      },
+      {
+        "text": "In der Perspektive, Anzeige „Shaded“: Die ganz markierte Wand ist durchscheinend, mit zarten Kanten.",
+        "done": true
+      },
+      {
+        "text": "Gleiche Ansicht: Auf dem markierten Dach liegt eine blasse Schicht mit hellem Rand, die Wände des Volumens bleiben normal. Die Ansicht mit der rechten Maustaste langsam drehen, auch ganz flach über das Dach: Es bleibt gleichmäßig blass – kein Blinken, keine Streifen oder Flecken in der eigentlichen Farbe des Daches.",
+        "done": true
+      },
+      {
+        "text": "Gleiche Ansicht: Die markierte Contour-Schicht liegt als blasse Scheibe in ihrer Dicke im Gelände.",
+        "done": true
+      },
+      {
+        "text": "In der Ansicht die durchscheinende Wand anklicken: Ausgewählt wird sie normal gezeichnet, nach Esc wieder durchscheinend.",
+        "done": true
+      },
+      {
+        "text": "Anzeige „Wireframe“: Die markierten Teile haben blasse Kanten.",
+        "done": true
+      },
+      {
+        "text": "Laser-Panel, Reiter „Plates“, unten den Schalter „Show assigned in model“ ausschalten: Alles sieht wieder normal aus.",
+        "done": true
+      },
+      {
+        "text": "Datei speichern, schließen und wieder öffnen: Im Reiter „Plates“ ist der Schalter noch aus. Wieder einschalten: Die blasse Darstellung ist zurück.",
+        "done": true
+      }
+    ],
+    "source": "Wunsch im Chat, 03.12.2026",
+    "created": "2026-12-03T04:01:20.9455235+01:00",
+    "changed": "2026-12-08T15:45:48.9248371+01:00",
+    "stageAt": "2026-12-03T04:01:20.9457383+01:00"
+  },
+  {
+    "id": "re58e835e",
+    "project": "laser",
+    "title": "Bodenplatte: Umriss innen oder exakt",
+    "note": "Deine Wahl (03.12.2026, Dialog): Im Create-Tab neben „Base plate“ ein Umschalter „Outline: Inside 0.5 mm | Exact“, je Datei, Standard „Inside 0.5 mm“ wie bisher. Inside: der Umriss liegt einen halben Millimeter innen, damit das aufgeklebte Teil die Linie verdeckt. Exact: genau die Grundfläche.\n\nGebaut und in Rhino 9 geprüft (eigene Instanz): Quader 3 × 2 m bei 1:50 → exakt 60 × 40 mm, innen 59 × 39 mm; die Wahl steht am Satz und übersteht ein Update.\n\nVon mir festgelegt (unbestätigt): Die Zeile erscheint erst, wenn eine Bodenplatte gewählt ist. Ein Update baut den Satz so, wie er gemacht wurde, auch wenn der Create-Tab inzwischen anders steht. Combine übernimmt die Wahl.\n\nVon Claude am 05.12.2026 in Rhino 9 geprüft (Build 05.12.2026, Testdatei-Kopie): Zeile „Outline“ nur mit Bodenplatte, Exact in der Ansicht und auf der Platte 80 × 60 mm statt 79 × 59 mm, Update behält „exakt“ trotz „Inside“ im Create-Tab, Wahl steht in der Datei, „?“-Text erklärt beide.",
+    "stage": "getestet",
+    "kind": "funktion",
+    "built": "Laser Create 1.0.0-test, 03.12.2026",
+    "tests": [
+      {
+        "text": "Laser-Panel, Reiter „Create“, Block „Source“: Ohne Bodenplatte gibt es keine Zeile „Outline“. Mit „Pick base plate …“ eine Platte wählen: Unter der Notiz erscheint „Outline: Inside 0.5 mm | Exact“, gewählt ist „Inside 0.5 mm“.",
+        "done": true
+      },
+      {
+        "text": "Im Create-Tab „Exact“ klicken: Die violetten Umrisse in der Ansicht liegen jetzt genau an den Grundflächen der Objekte, mit „Inside 0.5 mm“ etwas innen.",
+        "done": true
+      },
+      {
+        "text": "Im Create-Tab „Create plates“: Auf der Bodenplatte ist der Umriss eines Quaders so groß wie seine Grundfläche im Maßstab (z. B. 3 × 2 m bei 1:50 = 60 × 40 mm, mit „Inside 0.5 mm“ 59 × 39 mm).",
+        "done": true
+      },
+      {
+        "text": "Im Create-Tab wieder „Inside 0.5 mm“ wählen, dann im Reiter „Plates“ den Satz mit dem Kreispfeil aktualisieren: Die Umrisse bleiben exakt, weil der Satz behält, womit er gemacht wurde.",
+        "done": true
+      },
+      {
+        "text": "Datei speichern, schließen und öffnen: Im Create-Tab steht „Outline“ noch so, wie du es gelassen hast.",
+        "done": true
+      },
+      {
+        "text": "Im Create-Tab das „?“ neben „Outline“ öffnen: Es erklärt beide Möglichkeiten.",
+        "done": true
+      }
+    ],
+    "source": "Wunsch im Chat, 03.12.2026",
+    "created": "2026-12-03T04:26:52.7960711+01:00",
+    "changed": "2026-12-08T14:58:13.882036+01:00",
+    "stageAt": "2026-12-08T14:58:13.8820344+01:00"
+  },
+  {
+    "id": "r7ee97543",
+    "project": "laser",
+    "title": "Rote Punkte unter der Platte zeigen ihr Objekt",
+    "note": "Deine Wahl (03.12.2026, Dialog): Die ERROR- und OVERSIZED-Markierungen unter den Platten, auch die Kopfzeilen, lassen sich auswählen; dann leuchtet das zugehörige Objekt im Modell magenta wie in LaserInspect, ohne dass sich ein Fenster öffnet. Keine neuen Punkte für ungenaue Bodenplatten-Objekte oder doppelt geschnittene Objekte.\n\nGebaut und in Rhino 9 geprüft (eigene Instanz, Bilder). LaserInspect öffnet sich nach „Create plates“ von selbst; solange es offen ist, zeigt es die Markierung selbst und kennt jetzt auch die Kopfzeilen.\n\nVon mir festgelegt (unbestätigt): Die Markierung ist auch durch andere Objekte hindurch zu sehen. Die Beschriftung im Modell ist kurz („ERROR · Ebene“, „No. 12 · too large“) und steht über dem Objekt; den ganzen Grund nennt die Befehlszeile. Die Punkte stehen 45 mm untereinander, damit sie sich bei ganzer Plattenansicht nicht überdecken; die OVERSIZED-Zeile steht über den roten Umrissen, die ERROR-Punkte darunter. Die Punkte sagen jetzt „select to see it in the model“.\n\nVon Claude am 05.12.2026 in Rhino 9 geprüft (Build 05.12.2026, Kopie der Testdatei, Satz „Test C“ mit E1, E2 und der zweiten offenen Fläche E3): OVERSIZED-Kopf über dem roten Umriss, ERROR-Punkte darunter, keine Überdeckung; Satz in der Zusammenfassung steht; ERROR-Punkt mit echtem Klick → magenta „ERROR · Volumen 3 mm“ im Modell, ganzer Grund in der Befehlszeile; roter Umriss → „No. 63 · too large“, 750 × 10 gegen 596 × 396 mm; Kopfpunkt → „2 objects gave no part – marked in the model“, beide markiert; Abwählen löscht die Markierung (Abwählen per Befehl, der Klick ins Leere bleibt für dich); LaserInspect listet beide ERROR-Objekte unter „Selected parts“.",
+    "stage": "getestet",
+    "kind": "funktion",
+    "built": "Laser Create 1.0.0-test, 03.12.2026",
+    "tests": [
+      {
+        "text": "In Rhino: eine einzelne offene Fläche auf eine Volume-Ebene legen und eine Wand, die länger ist als die Platte; im Laser-Panel, Reiter „Create“, „Create plates“.",
+        "done": true
+      },
+      {
+        "text": "Unter der Platte: Die OVERSIZED-Zeile steht über dem roten Umriss, die ERROR-Punkte darunter; bei ganzer Plattenansicht überdecken sie sich nicht.",
+        "done": true
+      },
+      {
+        "text": "In der Zusammenfassung steht „Select a red mark below the plates and its object lights up in the model – the command line says why.“",
+        "done": true
+      },
+      {
+        "text": "LaserInspect-Fenster schließen. Unter der Platte einen ERROR-Punkt anklicken: Im Modell ist das Objekt magenta umrandet, darüber „ERROR · <Ebene>“, auch wenn es hinter einem anderen Objekt steht. Die Befehlszeile nennt den ganzen Grund.",
+        "done": true
+      },
+      {
+        "text": "Unter der Platte den roten Umriss des zu großen Teils anklicken: Im Modell leuchtet seine Fläche orange mit magenta Rahmen und „No. N · too large“; die Befehlszeile nennt die Maße.",
+        "done": true
+      },
+      {
+        "text": "Unter der Platte den Kopfpunkt „ERROR – 2 objects gave no part …“ anklicken: Alle betroffenen Objekte sind markiert, die Befehlszeile nennt ihre Zahl.",
+        "done": true
+      },
+      {
+        "text": "In der Ansicht ins Leere klicken: Die Markierung verschwindet.",
+        "done": true
+      },
+      {
+        "text": "Befehl LaserInspect, dann den Kopfpunkt anklicken: Das Fenster zeigt alle betroffenen Objekte unter „Selected parts“.",
+        "done": true
+      }
+    ],
+    "source": "Wunsch im Chat, 03.12.2026",
+    "created": "2026-12-03T04:26:52.8194378+01:00",
+    "changed": "2026-12-08T14:58:20.1234385+01:00",
+    "stageAt": "2026-12-08T14:58:20.1234375+01:00"
+  },
+  {
+    "id": "ra872572f",
+    "project": "website",
+    "title": "Website: „Rhino 8 and 9 for Windows“",
+    "note": "Deine Wahl (03.12.2026, Dialog): „Funktioniert in Rhino 9“ hältst du beim Veröffentlichen mit dem Häkchen „In Rhino 9 getestet“ fest; die Website nennt dann „Rhino 8 and 9 for Windows“. Vorher prüfe ich Rhino 8 kurz, weil dort niemand täglich testet; gebaut und geprüft wird sonst in Rhino 9.\n\nZu ändern: index.html (Beschreibung und Liste), laser-create.html und site-create.html (Liste und Systemanforderungen), support.html (Antwort zu den Rhino-Versionen). Umsetzen, sobald Rhino 8 geprüft und das Häkchen gesetzt ist.",
+    "stage": "entschieden",
+    "kind": "funktion",
+    "tests": [],
+    "source": "Frage im Chat, 03.12.2026",
+    "created": "2026-12-03T04:26:52.8332365+01:00",
+    "changed": "2026-12-03T04:26:52.8332365+01:00",
+    "stageAt": "2026-12-03T04:26:52.8334209+01:00"
+  },
+  {
+    "id": "re061432d",
+    "project": "laser",
+    "title": "LaserInspect: grüne Nummer im Modell anklicken",
+    "note": "Bei offenem LaserInspect zeigt ein Klick auf eine grüne Teilnummer im Modell beides: das Teil auf der Platte (magenta Kasten mit „No. N“) und sein Objekt im Modell (Kasten, die Fläche, aus der es geschnitten ist, orange). Rechts ziehen dreht um das Objekt. Mehrere Nummern auf einmal (Fensterrahmen) bekommen je zwei Kästen. Vorher tat ein Klick auf eine Nummer nichts.\n\nVon Claude in Rhino 9 geprüft (Build 08.12.2026, Kopie der Testdatei): Nummer 21 → Kasten auf der Platte und um das Haus, Wand orange, Fenster „Selected its number in the model …“, Nr. 21, Wand – of a volume, Drehpunkt auf der Wand; Nummern 21, 23 und 7 (Höhenschicht) zusammen → sechs Kästen, „3 numbers selected in the model …“.\n\nGut zu wissen (war schon so): Solange ein Teil gewählt ist, blendet LaserInspect die anderen Nummern aus – für mehrere also erst Esc, dann mit einem Fensterrahmen wählen.",
+    "stage": "gebaut",
+    "kind": "funktion",
+    "built": "Build 08.12.2026 (2)",
+    "tests": [
+      {
+        "text": "Befehl LaserInspect, dann im Modell eine grüne Teilnummer anklicken: Auf der Platte bekommt das Teil einen magenta Kasten mit „No. N“, im Modell bekommt sein Objekt einen Kasten, die Fläche, aus der es geschnitten ist, wird orange.",
+        "done": false
+      },
+      {
+        "text": "Im LaserInspect-Fenster steht „Selected its number in the model → …“, darunter Nummer, Typ, Ebene und Platte des Teils.",
+        "done": false
+      },
+      {
+        "text": "Mit der rechten Maustaste ziehen: Die Ansicht dreht sich um das Objekt im Modell.",
+        "done": false
+      },
+      {
+        "text": "Die Nummer einer Höhenschicht (Contour) anklicken: Im Modell wird die Schicht als Scheibe umrandet, auf der Platte ihr Teil.",
+        "done": false
+      },
+      {
+        "text": "Esc, dann mit einem Fensterrahmen mehrere grüne Nummern wählen: Jedes Teil hat seinen Kasten auf der Platte und im Modell, das Fenster sagt „N numbers selected in the model …“.",
+        "done": false
+      }
+    ],
+    "source": "Wunsch im Chat, 08.12.2026",
+    "created": "2026-12-08T15:37:56.0314693+01:00",
+    "changed": "2026-12-08T15:45:48.9564881+01:00",
+    "stageAt": "2026-12-08T15:37:56.0321808+01:00"
+  },
+  {
+    "id": "r7d905837",
+    "project": "laser",
+    "title": "Zugeordnet: Teile auf der Platte markieren",
+    "note": "Teile auf der Platte auswählen und als „zugeordnet“ markieren; auf der Platte werden sie grau. Gebaut am 03.12.2026 und in Rhino 9 geprüft (eigene Instanz): Markieren, Ctrl+Z und Ctrl+Y, Zählung im Reiter „Plates“, Update, Combine, DXF unverändert. Dabei behoben: Der gesperrte Knopf hieß „Mark 0 as assigned“, wenn schon alle gezeigten Teile zugeordnet waren.\n\nDie Anzeige im Modell (durchscheinend, Schalter) steht auf der Karte „Zugeordnet: blass im Modell, Schalter“.\n\nVon mir festgelegt (unbestätigt): Grau ist die Objektfarbe der Plattenlinien, die DXF-Ebenen bleiben gleich; die frühere Farbe merkt sich jedes Teil selbst und bekommt sie mit „Not assigned“ zurück.\n\nFür die Laser-Software (05.12.2026): Die Dateien und eine Anleitung mit Vergleichsbildern liegen in „Plugins Rhino\\Testdateien\\Laser-Software 05_12_26“ – „Anleitung.html“ öffnen, beide DXF laden und vergleichen. Gemacht aus der festen Testdatei „Plugins Rhino\\Testdateien\\Laser Create Test.3dm“.\nLaser-Software: von dir am 05.12.2026 mit den beiden DXF aus der Testdatei geprüft – alles passt.\n\nVon Claude am 05.12.2026 in Rhino 9 geprüft (Build 05.12.2026, Testdatei-Kopie, Knöpfe im Fenster gedrückt): ein Teil → „Assigned: no“, „Not assigned“ gesperrt; 3 Teile (Wand, Dach, Gelände-Schicht) → „Mark 3 as assigned“ → grau, „Assigned: all 3“, Knopf gesperrt, ✓ in der Liste; Undo/Redo stellt die Farben her bzw. macht sie wieder grau; „Not assigned“ gibt einem Teil mit eigener Objektfarbe genau diese zurück; Update behält grau und Nummern (66, 70, 92); Combine → „Combined 2 … 5 of 80 assigned“, dieselben Teile grau. Schritt 6 nicht abgehakt: Der Text „3 of 41 assigned“ steht in der Karte, im schmalen Panel (ca. 400 px) ist er aber am Zeilenende abgeschnitten („… 0.7 sheets use…“) und ohne Tooltip; die Vorschau zeigt die Teile grau.\n\nNach deinem Test (08.12.2026), Build 08.12.2026: Das Grau ist dunkler – RGB 70 statt 165 (deine Wahl), weil die markierten Teile auf dem grauen Viewport kaum zu sehen waren. Dateien mit dem alten Grau werden beim Öffnen einmal umgefärbt (ohne Rückgängig-Schritt). Im Vorschaubild des Panels zeichnet das Panel sie in seinem eigenen Grau, damit man sie im hellen und im dunklen Panel sieht. Die Zahlen eines Satzes im Reiter „Plates“ stehen jetzt unter seinem Namen, eine Gruppe je Zeile, bei schmalem Panel umgebrochen (deine Wahl). Von Claude in Rhino 9 an einer Kopie der Testdatei geprüft: 31 hellgraue Objekte wurden dunkelgrau, sonst nichts geändert; Vorher-Nachher-Bild der Platte; Reiter „Plates“ bei 300, 400 und 700 px gezeichnet.",
+    "stage": "gebaut",
+    "kind": "funktion",
+    "built": "Build 08.12.2026 (2)",
+    "tests": [
+      {
+        "text": "Laser-Panel, Reiter „Create“: einen Satz Platten erzeugen, z. B. aus Wänden, einem Volumen und einem Gelände als Contour.",
+        "done": true
+      },
+      {
+        "text": "Befehl LaserInspect, auf der Platte ein Teil anklicken: Im Fenster steht „Assigned: no“, darunter die Knöpfe „Mark as assigned“ und „Not assigned“ (gesperrt).",
+        "done": true
+      },
+      {
+        "text": "In LaserInspect mit Ctrl drei Teile wählen und „Mark 3 as assigned“ klicken: Die drei Umrisse auf der Platte werden grau, im Fenster steht „Assigned: all 3“, der Knopf heißt wieder „Mark as assigned“ und ist gesperrt; die Liste „Selected parts“ hat in der Spalte „Assigned“ je ein ✓.",
+        "done": true
+      },
+      {
+        "text": "In Rhino Ctrl+Z: Die drei Teile haben wieder ihre Farbe. Ctrl+Y: wieder grau.",
+        "done": true
+      },
+      {
+        "text": "In LaserInspect ein graues Teil wählen und „Not assigned“ klicken: Es bekommt genau seine frühere Farbe zurück.",
+        "done": true
+      },
+      {
+        "text": "Laser-Panel, Reiter „Plates“, das Panel ganz schmal ziehen: Unter dem Namen des Satzes stehen seine Zahlen in Zeilen (Platten und Teile – Verbrauch – zuletzt „N of M assigned“), umgebrochen statt abgeschnitten. Das Vorschaubild zeigt die markierten Teile grau.",
+        "done": false
+      },
+      {
+        "text": "Reiter „Plates“: den Satz mit dem Kreispfeil aktualisieren („Update plates“): Die markierten Teile bleiben grau und behalten ihre Nummer.",
+        "done": true
+      },
+      {
+        "text": "Reiter „Plates“: zwei Platten wählen und „Combine“: Im neuen Satz sind dieselben Teile grau, die Karte nennt ihre Zahl.",
+        "done": true
+      },
+      {
+        "text": "Reiter „Plates“: „Export DXF“ und das DXF öffnen: Die grauen Teile liegen auf derselben Ebene wie die anderen und haben keine eigene Farbe.",
+        "done": true
+      },
+      {
+        "text": "Die feste Testdatei „Plugins Rhino\\Testdateien\\Laser Create Test.3dm“ öffnen (dort sind die Teile 26–30 noch im alten Hellgrau markiert): Auf der Platte sind sie jetzt dunkelgrau und auf dem grauen Viewport gut zu sehen.",
+        "done": false
+      }
+    ],
+    "source": "Wunsch im Chat, 03.12.2026",
+    "created": "2026-12-03T01:15:35.5062811+01:00",
+    "changed": "2026-12-08T15:45:48.8934711+01:00",
+    "stageAt": "2026-12-08T15:38:03.362103+01:00"
+  },
+  {
+    "id": "rfbaafbb6",
+    "project": "laser",
+    "title": "Bodenplatte: Umrisse der Objekte als Gravur",
+    "note": "Im Create-Tab eine Bodenplatte wählen; die Objekte, die darauf stehen, kommen als Umriss-Gravur auf die Bodenplatte. Plan vom 03.12.2026 nach deiner Wahl in vier Dialogen, gebaut am selben Tag.\n\nWas gebaut ist:\n• Create-Tab, Block „Source“: Zeile „Base plate – what stands on it is engraved onto it“ mit „Pick base plate …“ und „Clear“. Mehrere Bodenplatten sind möglich. Die Zeile sagt z. B. „1 base plate · cut as a floor, 2 mm · 5 objects stand on it · 2 not exactly – red in the view“.\n• Die Bodenplatte wird einmal als Floor-Teil geschnitten: in der Dicke ihrer Ebene, wenn die eine Rolle hat, sonst in der Dicke der Floors. Die Schätzung unten zählt sie mit („… 1 base plate“).\n• Die Ansicht zeigt, solange der Create-Tab offen ist, die Umrisse violett auf der Bodenplatte und ihren Rand; was nicht genau aufsitzt, rot mit Abstand.\n• Der Umriss ist die Aufstandsfläche: die ganze untere Fläche des Objekts, senkrecht auf die Oberseite gelegt und 0,5 mm nach innen versetzt (wie die Klebehilfe), damit das aufgeklebte Teil die Linie verdeckt. Eine Wand aus einer einzelnen Fläche gibt eine Linie. Was über den Rand ragt, wird an der Plattenkante abgeschnitten – der Umriss endet dort offen.\n• Nur auf den Platten, bei jedem Erzeugen und Update neu berechnet; das Modell bleibt unverändert. Die Gravur liegt oben, nicht gespiegelt.\n\nAusgelagert: „Bodenplatte: ungenaue Modelle“ (schwebend, eingesunken, schräg) und „Bodenplatte: Update, Combine, DXF“.\n\nVon Claude in Rhino 9 geprüft (03.12.2026, eigene Instanz, 1:100): Bodenplatte per echtem Klick gewählt, Zeile und Vorschau stimmen; LaserCreate gibt 7 Umrisse auf der Bodenplatte, alle innerhalb des Teils; Haus über dem Rand endet offen an der Kante. Nebenbei behoben: Die Zeile „Engraved“ der Zusammenfassung blieb leer, wenn nur die Bodenplatte graviert war.\n\nVon Claude am 05.12.2026 in Rhino 9 geprüft (Build 05.12.2026, Kopie der Testdatei, Bereich B): Bodenplatte mit echtem Klick gewählt, Zeile, Schätzung („1 base plate“), Zusammenfassung „4 outlines engraved“, Umrisse 0,5 mm innen, nicht gespiegelt, alle im Teil, das Haus über dem Rand endet offen, „Clear“. Aufgefallen: Die Bodenplatte wird in 2 mm geschnitten, obwohl die Böden-Ebene 3 mm hat – 2 mm ist der Wert „Set all to“ der Gruppe Floors.\n\nBehoben am 08.12.2026 (Build 08.12.2026 (2)): Eine Bodenplatte auf einer Ebene ohne Rolle bekommt die Dicke der Böden-Ebenen, nicht mehr den Wert „Set all to“. Von mir so festgelegt (unbestätigt): Haben die Böden-Ebenen verschiedene Dicken, gilt die dickste – die Platte trägt das Modell; ohne Böden-Ebene gilt weiter „Set all to“. Ein schon erzeugter Satz behält beim Aktualisieren (Kreispfeil) seine Dicke; neu erzeugt („Create plates“) nimmt er die richtige. Von Claude in Rhino 9 an einer Kopie der Testdatei geprüft: vorher Bodenplatte 2 mm, Create-Tab jetzt 3 mm (Böden 3 mm, „Set all to“ 2 mm), nach „Create plates“ Teil 31 mit 3 mm.",
+    "stage": "gebaut",
+    "kind": "funktion",
+    "built": "Build 08.12.2026 (2)",
+    "tests": [
+      {
+        "text": "In Rhino: eine Platte als Bodenplatte modellieren (z. B. ein flacher Quader auf einer eigenen Ebene) und Häuser oder Wände der zugeordneten Ebenen darauf stellen.",
+        "done": true
+      },
+      {
+        "text": "Laser-Panel, Reiter „Create“, Block „Source“: unter „Base plate“ auf „Pick base plate …“ klicken, in der Ansicht die Platte anklicken, Enter.",
+        "done": true
+      },
+      {
+        "text": "Im Create-Tab: Die Zeile sagt „1 base plate · … · N objects stand on it“. In der Ansicht sind die Umrisse violett auf der Platte zu sehen, auch durch die Häuser hindurch.",
+        "done": true
+      },
+      {
+        "text": "Im Create-Tab unten: Die Schätzung nennt „… 1 base plate“.",
+        "done": true
+      },
+      {
+        "text": "Im Create-Tab „Create plates“: Die Zusammenfassung hat die Zeile „Base plate: N outlines engraved“.",
+        "done": true
+      },
+      {
+        "text": "In Rhino auf der Platte: Die Bodenplatte ist ein Teil mit violetten Umrissen, etwas kleiner als die Grundflächen; die Anordnung ist nicht gespiegelt.",
+        "done": true
+      },
+      {
+        "text": "In Rhino ein Haus über den Rand der Bodenplatte schieben: In der Ansicht endet sein Umriss offen an der Plattenkante; nach „Create plates“ liegt auf der Platte nichts außerhalb des Teils.",
+        "done": true
+      },
+      {
+        "text": "Im Create-Tab „Clear“: Die Zeile sagt „None – pick the plate the model stands on.“, die Umrisse in der Ansicht verschwinden.",
+        "done": true
+      },
+      {
+        "text": "Die Bodenplatte liegt auf einer Ebene ohne Rolle, die Böden-Ebene unter „Floors“ hat eine andere Dicke als „Set all to“ (z. B. 3 mm gegen 2 mm): Die Zeile unter „Base plate“ sagt „cut as a floor, 3 mm“, und nach „Create plates“ trägt die Bodenplatte auf der Platte 3 mm.",
+        "done": false
+      }
+    ],
+    "source": "Wunsch im Chat, 03.12.2026",
+    "created": "2026-12-03T00:41:03.227396+01:00",
+    "changed": "2026-12-08T15:45:48.8127604+01:00",
+    "stageAt": "2026-12-08T15:45:48.812755+01:00"
+  },
+  {
+    "id": "rb13b2ec5",
+    "project": "laser",
+    "title": "Laser Inspect Mehrere Teile",
+    "note": "Wenn Mehrere Teile ausgewählt werden in LaserInspect, sollen die Daten zu den Teilen nicht angezeigt werden, die Ursprungsgeometrie jedoch schon.\n\nGebaut am 03.12.2026, nach deiner Wahl „Zusammenfassung mit Option zu erweitern zu Liste der Teile“ und „Beides zeigen“: LaserInspect nimmt jetzt beliebig viele Teile auf einmal – auf den Platten gewählt, im Modell gewählt oder beides gemischt. Jedes Gegenstück bekommt seinen eigenen magentafarbenen Kasten mit Nummer (im Modell dazu die orange Fläche). Oben steht, was gewählt ist; darunter die Zusammenfassung: Type (z. B. „2 × Wall, 1 × Floor“), Source layer, Thickness und Plate (bei mehreren Sätzen je Satz, dazu „below the plates“ und „gave no part“). Part no., Size, Area und Visible side sagen nur über ein Teil etwas und fallen bei mehreren weg. Ist ein Teil mit Problem dabei, sagt der rote Kasten welches; den Grund zeigt es allein gewählt.\n„Selected parts“ klappt die Liste auf (Nr., Typ, Ebene, Platte; Teile mit Problem rot). Sie scrollt ab zehn Zeilen, das Fenster wird höher, wenn sie sonst nicht passt; ob sie offen ist, merkt sich LaserInspect.\nVon mir so festgelegt: Ein Objekt im Modell zeigt alle seine Teile – ein Contour-Körper alle Scheiben (bisher nur die erste), ein Objekt, das in zwei Sätzen steckt, beide Teile. Ein ganzes Volumen-Gebäude bleibt wie bisher („A volume: its N parts …“, ein Kasten um alle), jetzt mit der Liste.\n\nVon Claude in Rhino 9 geprüft (03.12.2026, eigene Instanz, Testszenen Wände, Böden, Satteldach, Hügel): drei Teile auf der Platte, zwei Wände im Modell + ein Teil auf der Platte, ganzes Haus, Hügel (6 Scheiben), drei Objekte (13 Teile) und 16 gemischt – Texte, Kästen und Drehpunkt stimmen; Liste per echtem Klick auf- und zugeklappt; Teil mit Problem rot gemeldet. Nebenbei behoben (RhinoKit): Der Pfeil einer aufklappbaren Überschrift zeigte nach dem Klick noch die alte Richtung, bis die Maus wegging – betrifft alle Panels.\n\nVon Claude am 05.12.2026 in Rhino 9 geprüft (Build 05.12.2026, Testdatei-Kopie, Auswahl per Skript statt Umschalt-Klick): 3 Teile → je ein Kasten, Zeilen zusammengefasst, Part no./Size/Area/Visible side weg; „Selected parts“ klappt auf und zu, „Close“ bleibt sichtbar; A1 + A3 + Hügel im Modell → 21 Teile in 3 Sätzen, alle 15 Gelände-Scheiben; Teil 67 + Wand A2 → „4 parts selected, on the plates and in the model …“; Haus B3 → „A volume: its 15 parts …“ mit einem Kasten „15 parts“; mit dem zu großen Teil 63 → roter Kasten „Problem … No. 63“, Nummer rot; ein Teil allein → alle Zeilen wieder da. Nebenbei: Das Fenster wächst mit langer Liste und wird danach nicht wieder kleiner.\n\nBehoben am 08.12.2026 (Build 08.12.2026 (2)): Das Fenster wird wieder kleiner, wenn die Liste zugeklappt wird oder verschwindet – zurück auf die Höhe von vorher, nie kleiner als eine von Hand eingestellte. Von Claude in Rhino 9 geprüft (Kopie der Testdatei): 22 Teile mit Liste 520 → 682 px, zugeklappt 520, aufgeklappt 682, ein Teil 520; von Hand auf 600 gezogen, dann viele Teile → 682, ein Teil → 600. Dabei gleich mitbehoben: Wieder aufgeklappt wuchs das Fenster vorher nicht mit.",
+    "stage": "gebaut",
+    "kind": "funktion",
+    "built": "Build 08.12.2026 (2)",
+    "tests": [
+      {
+        "text": "In Rhino: einen Satz erzeugen (Laser-Panel, Reiter „Create“, „Create plates“) und LaserInspect öffnen.",
+        "done": true
+      },
+      {
+        "text": "In Rhino auf der Platte mit Umschalt drei Teile anklicken: Im Modell hat jedes Objekt seinen magentafarbenen Kasten mit Nummer, oben im Fenster steht „3 parts selected on the plates …“.",
+        "done": true
+      },
+      {
+        "text": "Im Fenster von LaserInspect: Type, Source layer, Thickness und Plate fassen die drei zusammen; Part no., Size, Area und Visible side sind weg.",
+        "done": true
+      },
+      {
+        "text": "Im Fenster auf „Selected parts“ klicken: Die Liste klappt auf (Nr., Typ, Ebene, Platte), „Close“ bleibt sichtbar. Nochmals klicken klappt sie zu.",
+        "done": true
+      },
+      {
+        "text": "In Rhino im Modell zwei Wände und einen Contour-Körper wählen: Alle ihre Teile auf den Platten sind markiert, vom Contour-Körper alle Scheiben.",
+        "done": true
+      },
+      {
+        "text": "In Rhino ein Teil auf der Platte und ein Objekt im Modell zusammen wählen: Beide Gegenstücke sind markiert, oben steht „… on the plates and in the model …“.",
+        "done": true
+      },
+      {
+        "text": "In Rhino ein ganzes Volumen-Gebäude anklicken: wie bisher „A volume: its N parts …“ mit einem Kasten, dazu die Liste.",
+        "done": true
+      },
+      {
+        "text": "Wenn ein Teil mit Problem dabei ist (z. B. ein zu großes): Der rote Kasten nennt es, in der Liste steht seine Nummer rot.",
+        "done": true
+      },
+      {
+        "text": "In Rhino wieder nur ein Teil anklicken: alles wie bisher, alle Zeilen sind wieder da.",
+        "done": true
+      },
+      {
+        "text": "Viele Teile wählen und „Selected parts“ aufklappen: Das Fenster wird höher. Liste zuklappen oder wieder nur ein Teil wählen: Es wird wieder so hoch wie vorher. Hast du es vorher von Hand größer gezogen, bleibt es mindestens so groß.",
+        "done": false
+      }
+    ],
+    "created": "2026-10-31T01:13:42.3536305+01:00",
+    "changed": "2026-12-08T15:45:48.8685897+01:00",
+    "stageAt": "2026-12-08T15:45:48.8685848+01:00"
+  },
+  {
+    "id": "re7050877",
+    "project": "laser",
+    "title": "DXF: Rand einer Restplatte als Rechteck",
+    "note": "Der DXF aus LaserCreate zeichnet den Rand einer Restplatte als Rechteck statt als ihren echten Umriss.\n\nBehoben am 09.12.2026 (Build 09.12.2026): Der DXF aus dem Create-Tab („Export DXF …“) zeichnet den Rand einer Restplatte jetzt so wie Rhino – den Blattrand und die Löcher der schon geschnittenen Teile –, nicht mehr das volle Rechteck. Von Claude in Rhino 9 geprüft (Kopie der Testdatei): Lauf in den Rest von „Test“ Platte 1 mit DXF – 31 Randlinien im DXF, genauso viele wie in Rhino; die zweite, neue Platte bleibt ein Rechteck.",
+    "stage": "gebaut",
+    "kind": "fehler",
+    "built": "Build 09.12.2026",
+    "tests": [
+      {
+        "text": "Laser-Panel, Reiter „Plates“: eine Platte wählen, unten „Cut“ anklicken und dann „Use rest“: Der Reiter „Create“ sagt, dass der nächste Lauf in den Rest dieser Platte schneidet.",
+        "done": false
+      },
+      {
+        "text": "Reiter „Create“: „Export DXF …“, Datei speichern und in der Laser-Software öffnen: Die erste Platte hat als blauen Rand den Rest des Blatts – Blattrand und die Löcher der schon geschnittenen Teile, wie in Rhino –, kein volles Rechteck.",
+        "done": false
+      }
+    ],
+    "source": "Claudes Notizen, Stand v45",
+    "created": "2026-09-24T12:00:00+02:00",
+    "changed": "2026-12-09T20:54:22.6542574+01:00",
+    "stageAt": "2026-12-09T20:54:22.6542552+01:00"
+  },
+  {
+    "id": "r85bc44df",
+    "project": "laser",
+    "title": "Plattenumrisse bei z = 0",
+    "note": "Normale Plattenumrisse werden bei z = 0 gezeichnet, auch wenn der Basispunkt höher liegt.\n\nBehoben am 09.12.2026 (Build 09.12.2026): Der Umriss einer normalen Platte liegt jetzt auf der Höhe des Basispunkts wie ihre Teile und ihre Beschriftung (der Rand einer Restplatte tat das schon). Von Claude in Rhino 9 geprüft: Basispunkt auf z = 5 → Umriss, Beschriftung und Teile alle auf 5.",
+    "stage": "gebaut",
+    "kind": "fehler",
+    "built": "Build 09.12.2026",
+    "tests": [
+      {
+        "text": "Reiter „Create“: „Create plates“, den Basispunkt mit Objektfang auf die Oberkante eines Körpers setzen (z ≠ 0): In der Ansicht „Front“ liegen Plattenumriss, Beschriftung und Teile auf einer einzigen Linie.",
+        "done": false
+      }
+    ],
+    "source": "Claudes Notizen, Stand v45",
+    "created": "2026-09-24T12:00:00+02:00",
+    "changed": "2026-12-09T20:54:22.6819766+01:00",
+    "stageAt": "2026-12-09T20:54:22.681974+01:00"
+  },
+  {
+    "id": "r59629a86",
+    "project": "laser",
+    "title": "Fünf kleine Fehler: Kegeldeckel, schräg einpassen, Plattenname im DXF, Ebenen-Suche, Beschriftung",
+    "note": "Fünf bekannte kleine Fehler, vor dem Release behoben (Build 09.12.2026):\n• Kegeldeckel: Hat ein Deckel eines Volumens ringsum nur eine geschlossene Kante (der kleine Deckel eines Kegelstumpfs), wird er jetzt um die Materialtiefe eingezogen. Vorher scheiterte der Zuschnitt, das Teil hieß „not fitted“ (gefunden 08.11.2026).\n• Schräg einpassen: Ein Teil, das nur quer auf die Platte passt, wird in Zwanzigstelgrad gesucht statt in ganzen Grad. 640 × 30 mm passt auf 600 × 300 mm nur zwischen 24,4° und 24,8° und galt als zu groß.\n• Plattenname im DXF (Reiter „Plates“, „Export DXF“ / LaserPlateDXF): Die Beschriftung unter der Platte hing tiefer, als die Suche reichte, und fehlte im DXF. Jetzt kommt sie über ihre Kennung mit.\n• Ebenen-Suche („Add layer“): Enter ohne markierte Ebene – ein Treffer wird gleich genommen, von mehreren der erste markiert (deine Wahl).\n• LaserInspect: Mehrere Teile mit demselben Kasten im Modell (Wände eines Hauses) bekommen eine Beschriftung „No. 12, 13, 14“ statt mehrerer übereinander (deine Wahl).\n\nVon Claude in Rhino 9 geprüft (Kopie der Testdatei): Kegelstumpf Ø 10 → Ø 4 mit 0,3 Dicke – Deckel 3,33 statt 4, ohne Problem; Turm und flacher Stumpf wie vorher. 640 × 30 auf 600 × 300 → bei 24,25° platziert, 750 × 10 auf 600 × 400 weiter zu groß. DXF von Platte 1 mit Beschriftung „Test [600 x 400 mm] 1:100 63 % used“, 10 mm hoch unter der Platte. Ebenen-Fenster: „Bodenpl“ + Enter nimmt „Bodenplatte“; „3 mm“ + Enter markiert „Wände 3 mm“, zweites Enter nimmt sie. Drei Wände eines Hauses → „No. 12, 13, 14“ (Bild).",
+    "stage": "gebaut",
+    "kind": "fehler",
+    "built": "Build 09.12.2026",
+    "tests": [
+      {
+        "text": "Mit dem Befehl TCone einen Kegelstumpf (unten breit, oben schmal, eher flach) auf eine Volumes-Ebene setzen, „Create plates“: Der kleine Deckel ist ein Teil, etwas kleiner als oben im Modell; LaserInspect meldet bei ihm nichts.",
+        "done": false
+      },
+      {
+        "text": "Eine Wand 64 m × 3 m bei 1:100 (640 × 30 mm) und im Create-Tab eine Platte 600 × 300 mm: „Create plates“ – die Wand liegt schräg (etwa 24°) auf der Platte statt rot darunter.",
+        "done": false
+      },
+      {
+        "text": "Reiter „Plates“: eine Platte wählen und „Export DXF“: Im DXF steht unter der Platte ihre blaue Beschriftung („… [600 × 400 mm] …“).",
+        "done": false
+      },
+      {
+        "text": "Reiter „Create“, bei einer Gruppe „Add layer“: einen Suchbegriff tippen, der genau eine Ebene findet, und Enter: Die Ebene ist genommen, das Fenster zu.",
+        "done": false
+      },
+      {
+        "text": "Wieder „Add layer“, einen Begriff mit mehreren Treffern tippen (z. B. „mm“), Enter: Der erste Treffer ist markiert, das Fenster bleibt offen. Pfeil runter wählt einen anderen, Enter nimmt ihn.",
+        "done": false
+      },
+      {
+        "text": "LaserInspect, auf der Platte mit Umschalt drei Wände desselben Hauses anklicken: Am Haus im Modell steht eine Beschriftung „No. …, …, …“ mit allen drei Nummern, nicht drei übereinander.",
+        "done": false
+      }
+    ],
+    "source": "Release-Durchsicht im Chat, 09.12.2026 („Erst die Fehler“)",
+    "created": "2026-12-09T20:54:22.6958171+01:00",
+    "changed": "2026-12-09T20:54:22.6958171+01:00",
+    "stageAt": "2026-12-09T20:54:22.6960542+01:00"
+  },
+  {
+    "id": "rb2b2312f",
+    "project": "cockpit",
+    "title": "Gründungs-Cockpit im Hub und auf der Wecker-Seite",
+    "note": "Das Gründungs-Cockpit (Ordner „Gewerbe Tool“) steht als eigenes Projekt im Hub, ganz oben unter „Projekte“, mit „Cockpit öffnen“ – am Handy über Port 8765 unter dem Tailscale-Namen des PCs, den „tailscale serve“ ans Cockpit weiterreicht.\n\nDie Wecker-Seite auf dem Pi hat einen dritten Knopf „Gründungs-Cockpit“ neben „Plugin Hub“ und „TISS Bot“. Wohin er führt, steht in /etc/wecker.json unter „cockpit“; fehlt es, Port 8765 unter dem Namen des PCs.\n\nGrenze: Das Cockpit muss am PC laufen – der Wecker sieht nur nach dem Hub. Läuft es nicht, zeigt Tailscale beim Antippen einen Fehler (502).",
+    "stage": "gebaut",
+    "kind": "funktion",
+    "built": "Hub, 09.12.2026",
+    "tests": [
+      {
+        "text": "Im Hub links unter „Projekte“: Ganz oben steht „Gründungs-Cockpit“ (Klemmbrett-Symbol). Anklicken – oben „Cockpit öffnen“, darunter die Notiz, „Stand“ und die Dateien",
+        "done": false
+      },
+      {
+        "text": "Am PC, während das Cockpit läuft: auf der Projektseite „Cockpit öffnen“ – das Cockpit öffnet sich unter 127.0.0.1:8765",
+        "done": false
+      },
+      {
+        "text": "Am iPhone mit Tailscale an: im Hub → Menü → „Gründungs-Cockpit“ → „Cockpit öffnen“ – die Anmeldeseite des Cockpits erscheint (Adresse mit :8765)",
+        "done": false
+      },
+      {
+        "text": "Nachdem die Wecker-Seite auf dem Pi eingespielt ist: am iPhone das Wecker-Symbol öffnen – neben „Plugin Hub“ und „TISS Bot“ steht „Gründungs-Cockpit“",
+        "done": false
+      },
+      {
+        "text": "Dort „Gründungs-Cockpit“ antippen, bevor der Hub sich öffnet – die Anmeldeseite des Cockpits erscheint, der Hub öffnet sich nicht",
+        "done": false
+      }
+    ],
+    "source": "Dein Wunsch im Chat, 09.12.2026",
+    "created": "2026-12-09T20:54:45.7123398+01:00",
+    "changed": "2026-12-09T20:54:45.7123398+01:00",
+    "stageAt": "2026-12-09T20:54:45.7125542+01:00"
   }
 ]

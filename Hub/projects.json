@@ -1,6 +1,23 @@
 {
   "projects": [
     {
+      "id": "cockpit",
+      "name": "Gründungs-Cockpit",
+      "kind": "extra",
+      "icon": "clipboard",
+      "folder": "Gewerbe Tool",
+      "note": "Begleitet die Gründung des Gewerbes: Fahrplan, Fristen, Dokumente, Korrespondenz und offene Fragen an die Stellen. Ein eigenes Projekt – mit den Plugins hat es nichts zu tun, sein Ordner „Gewerbe Tool“ liegt neben „Plugins Rhino“. Seine Daten liegen in „Gewerbe Tool\\data“, nie in Git, und sein Repository bleibt nur auf diesem PC – keine Kopie auf GitHub. „Cockpit öffnen“ geht nur, solange es läuft; gestartet wird es über seine Desktop-Verknüpfung.",
+      "url": "http://127.0.0.1:8765/",
+      "urlLabel": "Cockpit öffnen",
+      "phonePort": 8765,
+      "links": [
+        { "id": "cockpit-folder", "label": "Quellordner",         "kind": "folder", "path": "Gewerbe Tool" },
+        { "id": "cockpit-code",   "label": "In VS Code",          "kind": "vscode", "path": "Gewerbe Tool" },
+        { "id": "cockpit-readme", "label": "README",              "kind": "file",   "path": "Gewerbe Tool/README.md" },
+        { "id": "cockpit-plan",   "label": "Plan (docs/PLAN.md)", "kind": "file",   "path": "Gewerbe Tool/docs/PLAN.md" }
+      ]
+    },
+    {
       "id": "laser",
       "name": "Laser Create",
       "kind": "plugin",

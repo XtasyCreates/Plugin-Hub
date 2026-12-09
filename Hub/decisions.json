@@ -1764,6 +1764,293 @@
     "decision": "Goldocker #C2862F – Tinte #95651F, Hover #7E5209, Tönung #EFE3D5, im dunklen Rhino derselbe Ton; dunkle Knopfschrift. Ersetzt das Laser-Orange #D26E17. Wo er eingebaut wird, folgt.",
     "date": "2026-11-19",
     "source": "Farbkonzept „Ocker für Ochre“ im Chat, 19.11.2026",
-    "created": "2026-11-19T02:19:51.0190380+01:00"
+    "created": "2026-11-19T02:19:51.019038+01:00"
+  },
+  {
+    "id": "d7801beda",
+    "project": "rhinokit",
+    "question": "Welche Farbe haben die Hilfsfarben im Viewport (Plattenvorschau, LaserInspect, Site-Create-Gebäude, ArchLibrary-Auswahl)?",
+    "decision": "Sie bleiben orange – dort zählt, dass sie sich vom grauen Viewport und von Holz- und Kartonfarben abheben. Goldocker gilt für Fenster, Panels, Symbole und die Website.",
+    "date": "2026-11-19",
+    "source": "Auswahl-Dialog im Chat zum Farbkonzept, 19.11.2026",
+    "created": "2026-11-19T02:32:09.3959228+01:00"
+  },
+  {
+    "id": "d6dc9a276",
+    "project": "autodim",
+    "question": "Was ist bei AutoDim ohne Code gesperrt?",
+    "decision": "Alles wie bei Laser Create: Das Panel öffnet sich, aber „Selected“, „All“ und „Als Maße einfügen“ öffnen das Aktivierungsfenster; nur „Aus“ bleibt frei. Ein Modus, der beim letzten Mal an war, startet ohne Code aus, ohne Fenster. Neuer Befehl AutoDimActivation.",
+    "date": "2026-11-20",
+    "source": "Auswahl-Dialog im Chat, 20.11.2026 (Suite Teil 2)",
+    "created": "2026-11-20T00:26:52.326364+01:00"
+  },
+  {
+    "id": "d3b436028",
+    "question": "Wo endet die Vorschau von ArchLibrary ohne Code?",
+    "decision": "Nur der Katalog ist frei. Einsetzen, Typ ändern, Verschieben, Geländer, Wände, Eigenschaften und Block speichern brauchen einen Code; ohne Code öffnet sich auch das Eigenschaften-Fenster nicht von selbst und Wände werden nicht nachgeschnitten. Neuer Befehl ArchActivation, keine Testphase.",
+    "date": "2026-11-20",
+    "source": "Auswahl-Dialog im Chat, 20.11.2026 (Suite Teil 2)",
+    "created": "2026-11-20T00:26:52.3529235+01:00"
+  },
+  {
+    "id": "dc9c42aa8",
+    "project": "hub",
+    "question": "Zieht der Hub bei AutoDim und ArchLibrary gleich mit?",
+    "decision": "Ja: AutoDim wird ein Plugin-Projekt, ArchLibrary bekommt eines. Code-Anfragen erkennen beide, und der Hub schreibt ihre Activation.cs – nur mit dem Suite-Schlüssel, ohne eigenen Schlüssel („suiteOnly“).",
+    "date": "2026-11-20",
+    "source": "Auswahl-Dialog im Chat, 20.11.2026 (Suite Teil 2)",
+    "created": "2026-11-20T00:26:52.3836258+01:00"
+  },
+  {
+    "id": "de379d284",
+    "project": "autodim",
+    "question": "Braucht AutoDim am Mac einen Code?",
+    "decision": "Vorerst nicht: Die Geräte-ID kommt aus der Windows-Registry. Der Mac-Build bleibt frei, bis es eine echte Mac-Geräte-ID gibt.",
+    "date": "2026-11-20",
+    "source": "Auswahl-Dialog im Chat, 20.11.2026 (Suite Teil 2)",
+    "created": "2026-11-20T00:26:52.4069016+01:00"
+  },
+  {
+    "id": "da1075213",
+    "project": "laser",
+    "question": "Wie wird eine Kurve im Laser-Plugin zur Gravurlinie?",
+    "decision": "Über einen Befehl „Engrave“: Linien wählen, klicken. Das Plugin findet Wand oder Plattenteil selbst und legt die Linien auf die Ebene „Laser Engrave“. Liegen sie nicht genau auf einer Wand, wird die Wand angeklickt und die Linien werden darauf projiziert. Keine Ebenengruppe „Engrave“ im Create-Tab.",
+    "date": "2026-12-01",
+    "source": "Auswahl-Dialog im Chat, 01.12.2026 (Gravurlinien)",
+    "created": "2026-12-01T02:46:58.3517132+01:00"
+  },
+  {
+    "id": "d2d7fcc38",
+    "project": "laser",
+    "question": "Was passiert mit Linien, die direkt auf der Platte gezeichnet werden?",
+    "decision": "Sie entstehen auch im Modell auf der Wandfläche und bleiben so bei Update, Nesting und Combine erhalten. Gilt für ebene Wände, Böden und Höhenschichten; bei gewölbten Wänden wird im Modell gezeichnet.",
+    "date": "2026-12-01",
+    "source": "Auswahl-Dialog im Chat, 01.12.2026 (Gravurlinien)",
+    "created": "2026-12-01T02:46:58.3800163+01:00"
+  },
+  {
+    "id": "ddc4f8bba",
+    "project": "laser",
+    "question": "Wie kommen Gravurlinien in der DXF-Datei an?",
+    "decision": "Auf einer eigenen Ebene ENGRAVE mit eigener Farbe (Grün), getrennt von den grauen Nummern.",
+    "date": "2026-12-01",
+    "source": "Auswahl-Dialog im Chat, 01.12.2026 (Gravurlinien)",
+    "created": "2026-12-01T02:46:58.3950788+01:00"
+  },
+  {
+    "id": "d592d4f9a",
+    "project": "laser",
+    "question": "Welche Zusätze kommen bei den Gravurlinien gleich mit?",
+    "decision": "Öffnung umschalten (gravieren statt schneiden), Klebehilfe bei Höhenschichten (Umriss der nächsten Schicht) und Rhino-Texte mitgravieren.",
+    "date": "2026-12-01",
+    "source": "Auswahl-Dialog im Chat, 01.12.2026 (Gravurlinien)",
+    "created": "2026-12-01T02:46:58.4109148+01:00"
+  },
+  {
+    "id": "d268512e0",
+    "project": "laser",
+    "question": "Wo sitzt der Schalter, ob Linien von der Platte auch ins Modell kommen?",
+    "decision": "An beiden Stellen, ein Wert: als Option „InModel=Yes/No“ in der Befehlszeile von LaserEngrave und als Schalter „In model“ neben dem Engrave-Knopf im Panel. Er wird gemerkt.",
+    "date": "2026-12-01",
+    "source": "Auswahl-Dialog im Chat, 01.12.2026 (Gravurlinien, Rückweg)",
+    "created": "2026-12-01T04:00:09.132339+01:00"
+  },
+  {
+    "id": "d8ed70f29",
+    "project": "laser",
+    "question": "Welche Stellung hat „In model“ am Anfang?",
+    "decision": "An – Linien von der Platte landen auch im Modell.",
+    "date": "2026-12-01",
+    "source": "Auswahl-Dialog im Chat, 01.12.2026 (Gravurlinien, Rückweg)",
+    "created": "2026-12-01T04:00:09.1434863+01:00"
+  },
+  {
+    "id": "df3fad67a",
+    "project": "laser",
+    "question": "Kann man vorhandene Gravurlinien nachträglich umschalten?",
+    "decision": "Ja, in beide Richtungen: Linien auf der Platte wählen, Schalter umlegen, nochmal Engrave. Nur-Platte-Linien sind rosa, die anderen violett.",
+    "date": "2026-12-01",
+    "source": "Auswahl-Dialog im Chat, 01.12.2026 (Gravurlinien, Rückweg)",
+    "created": "2026-12-01T04:00:09.1563791+01:00"
+  },
+  {
+    "id": "d492cfca1",
+    "project": "laser",
+    "question": "Was passiert bei einem Update mit Nur-Platte-Linien, deren Wand sich geändert hat?",
+    "decision": "Sie werden samt Teilnummer unter die Platten gelegt (Ebene „Loose Engraving“) und in der Zusammenfassung gemeldet – nichts geht verloren, nichts wird falsch graviert.",
+    "date": "2026-12-01",
+    "source": "Auswahl-Dialog im Chat, 01.12.2026 (Gravurlinien, Rückweg)",
+    "created": "2026-12-01T04:00:09.1692+01:00"
+  },
+  {
+    "id": "d57eef275",
+    "project": "laser",
+    "question": "Mit welchen Festlegungen werden die Gravurlinien gebaut?",
+    "decision": "Gravierte Seite oben; Zuordnung nach der Fläche, auf der die Linie liegt; Gruppe mit der Wand; Linien enden an Umriss und Öffnungen, auf Schnittkanten fallen sie weg; Nesting und Kerf unberührt, Nummern weichen aus; in Rhino violett; Klebehilfe 0,5 mm nach innen.",
+    "date": "2026-12-01",
+    "source": "Auswahl-Dialog im Chat, 01.12.2026 (Gravurlinien, Rückweg)",
+    "created": "2026-12-01T04:00:09.1837702+01:00"
+  },
+  {
+    "id": "d3e01f12d",
+    "project": "laser",
+    "question": "Was zeigt LaserInspect, wenn mehrere Teile gewählt sind?",
+    "decision": "Eine Zusammenfassung (Typen, Ebenen, Dicken, Platten, was ein Problem hat), aufklappbar zur Liste der Teile.",
+    "date": "2026-12-03",
+    "source": "Dialog im Chat, 03.12.2026",
+    "created": "2026-12-03T00:35:13.799364+01:00"
+  },
+  {
+    "id": "da5dd64a0",
+    "project": "laser",
+    "question": "Was zeigt LaserInspect, wenn Teile auf der Platte und Objekte im Modell zugleich gewählt sind?",
+    "decision": "Beides: zu jedem gewählten Teil sein Gegenstück.",
+    "date": "2026-12-03",
+    "source": "Dialog im Chat, 03.12.2026",
+    "created": "2026-12-03T00:35:13.814598+01:00"
+  },
+  {
+    "id": "dab9d10c5",
+    "project": "laser",
+    "question": "Worum dreht die Ansicht, solange in LaserInspect ein Teil gewählt ist?",
+    "decision": "Immer um die Geometrie im Modell, nie um die Platte – auch wenn das Objekt im Modell angeklickt wurde.",
+    "date": "2026-12-03",
+    "source": "Wunsch im Chat, 03.12.2026",
+    "created": "2026-12-03T00:35:13.8295591+01:00"
+  },
+  {
+    "id": "de05d18fa",
+    "project": "laser",
+    "question": "Wie wird die Bodenplatte für die Umriss-Gravur gewählt?",
+    "decision": "Objekt anklicken: Zeile „Base plate“ mit „Pick …“ im Block „Source“ des Create-Tabs.",
+    "date": "2026-12-03",
+    "source": "Dialog im Chat, 03.12.2026",
+    "created": "2026-12-03T00:41:03.2410188+01:00"
+  },
+  {
+    "id": "d20fb8b9d",
+    "project": "laser",
+    "question": "Welche Objekte bekommen ihren Umriss auf die Bodenplatte graviert?",
+    "decision": "Was im Satz ist und auf der Bodenplatte steht – auch wenn es nicht ganz aufsitzt oder teilweise in ihr steckt (Fehler im Modell werden berücksichtigt).",
+    "date": "2026-12-03",
+    "source": "Dialog im Chat, 03.12.2026",
+    "created": "2026-12-03T00:41:03.2584098+01:00"
+  },
+  {
+    "id": "dd5675c3a",
+    "project": "laser",
+    "question": "Welche Linie kommt von einem Objekt auf die Bodenplatte?",
+    "decision": "Die Aufstandsfläche, mit derselben Nachsicht bei ungenau aufsitzender Geometrie.",
+    "date": "2026-12-03",
+    "source": "Dialog im Chat, 03.12.2026",
+    "created": "2026-12-03T00:41:03.268474+01:00"
+  },
+  {
+    "id": "d9bb6c4d1",
+    "project": "laser",
+    "question": "Wo liegen die Umriss-Linien der Bodenplatte?",
+    "decision": "Nur auf den Platten, bei jedem Erzeugen neu berechnet; das Modell bleibt unverändert.",
+    "date": "2026-12-03",
+    "source": "Dialog im Chat, 03.12.2026",
+    "created": "2026-12-03T00:41:03.2763013+01:00"
+  },
+  {
+    "id": "d88a81528",
+    "project": "laser",
+    "question": "Welcher Umriss kommt auf die Bodenplatte, wenn ein Teil nur teilweise in ihr steckt?",
+    "decision": "Die ganze untere Fläche des Teils, senkrecht auf die Oberseite der Bodenplatte gelegt – nicht nur der Schnitt dort, wo es aus der Platte kommt.",
+    "date": "2026-12-03",
+    "source": "Nachricht im Chat, 03.12.2026",
+    "created": "2026-12-03T01:11:33.3351055+01:00"
+  },
+  {
+    "id": "d5ef7cd20",
+    "project": "laser",
+    "question": "Wie sehen „zugeordnete“ Teile im Rhino-Modell aus?",
+    "decision": "Durchscheinend/blass, sodass das, was noch fehlt, hervorsticht. Nur Anzeige, das Modell bleibt unverändert.",
+    "date": "2026-12-03",
+    "source": "Dialog im Chat, 03.12.2026",
+    "created": "2026-12-03T01:15:35.5164652+01:00"
+  },
+  {
+    "id": "de2878dbc",
+    "project": "laser",
+    "question": "Wann ist die Kennzeichnung „zugeordnet“ im Modell zu sehen?",
+    "decision": "Schalter „Show assigned in model“ im Reiter „Plates“, standardmäßig an, je Datei gemerkt.",
+    "date": "2026-12-03",
+    "source": "Dialog im Chat, 03.12.2026",
+    "created": "2026-12-03T01:15:35.5312582+01:00"
+  },
+  {
+    "id": "d00d25b48",
+    "project": "laser",
+    "question": "Wo markiert man Teile als „zugeordnet“?",
+    "decision": "In LaserInspect: Teile auf der Platte wählen, Knopf „Mark as assigned“ / „Not assigned“.",
+    "date": "2026-12-03",
+    "source": "Dialog im Chat, 03.12.2026",
+    "created": "2026-12-03T01:15:35.5451635+01:00"
+  },
+  {
+    "id": "d146d1d26",
+    "project": "laser",
+    "question": "Ändert „zugeordnet“ etwas an Export, Update oder Combine?",
+    "decision": "Nein, nur Anzeige; die Markierung übersteht Update und Combine.",
+    "date": "2026-12-03",
+    "source": "Dialog im Chat, 03.12.2026",
+    "created": "2026-12-03T01:15:35.5559557+01:00"
+  },
+  {
+    "id": "d2dab3208",
+    "project": "laser",
+    "question": "Wie wählt man bei der Bodenplatte zwischen reduzierter und exakter Kontur?",
+    "decision": "Umschalter „Outline: Inside 0.5 mm | Exact“ in der Bodenplatten-Zeile des Create-Tabs, je Datei, Standard „Inside 0.5 mm“.",
+    "date": "2026-12-03",
+    "source": "Dialog im Chat, 03.12.2026",
+    "created": "2026-12-03T04:26:52.8486396+01:00"
+  },
+  {
+    "id": "d548c2cc3",
+    "project": "laser",
+    "question": "Welche Warn-Punkte unter der Platte lassen sich anklicken?",
+    "decision": "ERROR und OVERSIZED, auch ihre Kopfzeilen. Keine neuen Punkte für ungenaue Bodenplatten-Objekte oder doppelt geschnittene Objekte.",
+    "date": "2026-12-03",
+    "source": "Dialog im Chat, 03.12.2026",
+    "created": "2026-12-03T04:26:52.8663747+01:00"
+  },
+  {
+    "id": "da3726ecc",
+    "project": "laser",
+    "question": "Was passiert, wenn man einen Warn-Punkt unter der Platte anklickt?",
+    "decision": "Das Objekt leuchtet im Modell magenta wie in LaserInspect, mit Beschriftung, ohne dass sich ein Fenster öffnet; ins Leere klicken nimmt es weg.",
+    "date": "2026-12-03",
+    "source": "Dialog im Chat, 03.12.2026",
+    "created": "2026-12-03T04:26:52.871953+01:00"
+  },
+  {
+    "id": "dc60eedaf",
+    "project": "website",
+    "question": "Wo wird „funktioniert in Rhino 9“ festgehalten?",
+    "decision": "Beim Veröffentlichen das Hub-Häkchen „In Rhino 9 getestet“; die Website nennt dann „Rhino 8 and 9 for Windows“. Vorher prüft Claude Rhino 8 kurz.",
+    "date": "2026-12-03",
+    "source": "Dialog im Chat, 03.12.2026",
+    "created": "2026-12-03T04:26:52.8768522+01:00"
+  },
+  {
+    "id": "d93aee7af",
+    "project": "laser",
+    "question": "Ebenen-Suche: Was tut Enter, wenn noch keine Ebene markiert ist?",
+    "decision": "Genau ein Treffer wird gleich genommen und das Fenster schließt; bei mehreren wird der erste markiert, ein zweites Enter nimmt ihn, die Pfeiltasten wählen einen anderen.",
+    "date": "2026-12-09",
+    "source": "Auswahl-Dialog im Chat, 09.12.2026 (kleine Fehler vor dem Release)",
+    "created": "2026-12-09T20:54:22.70772+01:00"
+  },
+  {
+    "id": "d8cc78dac",
+    "project": "laser",
+    "question": "LaserInspect: Was steht am Modell, wenn mehrere gewählte Teile denselben Kasten haben (Wände eines Hauses)?",
+    "decision": "Eine Beschriftung mit allen Nummern, z. B. „No. 21, 23“; welche Wand welche ist, zeigen die orangen Flächen.",
+    "date": "2026-12-09",
+    "source": "Auswahl-Dialog im Chat, 09.12.2026 (kleine Fehler vor dem Release)",
+    "created": "2026-12-09T20:54:22.7263671+01:00"
   }
 ]
