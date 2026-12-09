@@ -184,6 +184,11 @@ seine offenen Git-Änderungen noch seine Karten erzeugen dort Hinweise (`Service
 `url` und `urlLabel` geben der Projektseite einen Knopf zur eigenen Seite des Projekts; mit
 `phonePort` führt er am Handy zu `https://<dieser PC im Tailnet>:<Port>/`.
 
+Die Seitenleiste zeigt die Projekte in der Reihenfolge von `projects.json`. Ganz oben steht deshalb
+das **Gründungs-Cockpit** (`"id": "cockpit"`, Ordner „Gewerbe Tool“, Port 8765, am Handy über
+`tailscale serve` auf demselben Port). Sein Repository bleibt nur auf diesem PC: Unter „Repositories
+sichern“ steht es ohne Kopie, und so soll es bleiben – nicht mit GitHub verbinden.
+
 **Committen und hochladen**: Ein eigenes Projekt, dessen Ordner selbst das Git-Repository ist
 (MilkDrop), bekommt auf seiner Projektseite unter „Stand“ einen Knopf – „Committen und hochladen“,
 solange etwas offen ist, „Hochladen“, wenn nur noch Commits fehlen, sonst keinen. Der Dialog fragt nach

@@ -12,6 +12,7 @@
   },
   "hub": "https://gustavs-legion.tail03edd2.ts.net/",
   "bot": "https://gustavs-legion.tail03edd2.ts.net:8443/",
+  "cockpit": "https://gustavs-legion.tail03edd2.ts.net:8765/",
   "allow": ["login@example.org"],
   "wakeOnOpen": true,
   "waitSeconds": 120

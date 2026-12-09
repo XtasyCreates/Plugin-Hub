@@ -4,7 +4,7 @@ Ein Raspberry Pi im Heimnetz (Pi 4 mit 1 GB, Raspberry Pi OS Lite 64-bit, Name `
 LAN-Kabel der Magenta-Box) mit einer kleinen Seite: `https://wecker.tail03edd2.ts.net`. Das iPhone
 öffnet sie über Tailscale. Schläft der PC, schickt ihm der Pi ein Magic Packet ins Heimnetz – über das
 Internet kommt ein Wecksignal nicht an –, und sobald der Plugin Hub antwortet, geht die Seite zu ihm
-weiter; solange er lädt, steht daneben ein Knopf für den TISS Bot. Ist der PC schon wach, geht es
+weiter; solange er lädt, stehen daneben Knöpfe für den TISS Bot und das Gründungs-Cockpit. Ist der PC schon wach, geht es
 gleich weiter. Wie das Wecken am Laptop eingestellt ist: `..\Wake-on-LAN Anleitung 26_09_26.md`.
 
 ## Was wo liegt
@@ -29,7 +29,9 @@ gleich weiter. Wie das Wecken am Laptop eingestellt ist: `..\Wake-on-LAN Anleitu
   sonst `name`) auf Port 443 und fragt den Hub nach `/api/hello`. Antwort 200 oder 403: Der Hub läuft.
   Antwortet nur Tailscale (502), ist der PC wach und der Hub nicht – etwa nach einem Neustart, bevor
   sich jemand an Windows anmeldet.
-- `hub`, `bot`: wohin es danach geht.
+- `hub`, `bot`, `cockpit`: wohin es danach geht. `cockpit` fehlt in der Datei: Port 8765 unter dem
+  Namen des PCs (`pc.name`), dorthin reicht `tailscale serve` am PC das Gründungs-Cockpit weiter.
+  `null` blendet einen Knopf aus. Das Cockpit muss am PC laufen – der Wecker sieht nur nach dem Hub.
 - `allow`: welche Tailscale-Konten die Seite benutzen dürfen (Tailscale Serve schickt das Konto mit).
   Über Funnel, also aus dem offenen Internet, nie.
 - `wakeOnOpen`: beim Öffnen sofort wecken. `waitSeconds`: wie lange die Seite auf den PC wartet.

@@ -4,7 +4,8 @@
 The phone opens it through Tailscale (https://wecker.<tailnet>.ts.net; Tailscale Serve hands it on
 to 127.0.0.1:8080 here). Is the PC asleep, the Pi sends it a magic packet through the home network,
 because a wake-up call cannot come over the internet; once the PC is awake and the Plugin Hub
-answers, the page goes on to the hub. Nothing but Python's standard library.
+answers, the page goes on to the hub - with buttons beside it for the TISS Bot and the
+Gründungs-Cockpit. Nothing but Python's standard library.
 
     wecker.py --config /etc/wecker.json        (settings: see wecker.example.json)
 
@@ -50,6 +51,8 @@ def load(path):
     pc.setdefault("port", 443)
     pc.setdefault("tls", True)
     pc.setdefault("check", "/api/hello")
+    # The Gründungs-Cockpit: Tailscale Serve on the PC hands port 8765 on to it. Null hides its button.
+    cfg.setdefault("cockpit", f"https://{pc['name']}:8765/")
     return cfg
 
 
@@ -145,8 +148,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(403, b"Nicht freigegeben.", "text/plain; charset=utf-8")
         path = self.path.split("?", 1)[0]
         if path == "/":
-            settings = {"hub": self.cfg["hub"], "bot": self.cfg["bot"], "wakeOnOpen": self.cfg["wakeOnOpen"],
-                        "waitSeconds": self.cfg["waitSeconds"]}
+            settings = {"hub": self.cfg["hub"], "bot": self.cfg["bot"], "cockpit": self.cfg["cockpit"],
+                        "wakeOnOpen": self.cfg["wakeOnOpen"], "waitSeconds": self.cfg["waitSeconds"]}
             # Inside a <script>: no "<" that could end it
             body = PAGE.replace("/*SETTINGS*/{}", json.dumps(settings, ensure_ascii=False).replace("<", "\\u003c"))
             return self.send(200, body.encode("utf-8"), "text/html; charset=utf-8")

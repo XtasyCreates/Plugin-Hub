@@ -79,20 +79,22 @@
     <button type="button" class="btn primary" id="wake" hidden>PC wecken</button>
     <a class="btn primary" id="hub" hidden>Plugin Hub</a>
     <a class="btn" id="bot" hidden>TISS Bot</a>
+    <a class="btn" id="cockpit" hidden>Gründungs-Cockpit</a>
   </div>
 </main>
 
 <script>
-  // What the Pi was told (/etc/wecker.json): where the hub and the bot are, whether opening wakes at once
+  // What the Pi was told (/etc/wecker.json): where the hub, the bot and the cockpit are, whether opening wakes at once
   const S = /*SETTINGS*/{};
   const $ = (id) => document.getElementById(id);
-  const wakeButton = $('wake'), hubLink = $('hub'), botLink = $('bot');
+  const wakeButton = $('wake'), hubLink = $('hub'), botLink = $('bot'), cockpitLink = $('cockpit');
   // A place in the hub after "#" - a push from the Melder opens the code requests so:
   // https://wecker…/#/mails?feld=anfragen. Only the hub's own routes, never another address.
   const place = /^#\/[\w\/?=&%.-]*$/.test(location.hash) ? location.hash : '';
   const hubTarget = place ? S.hub.replace(/#.*$/, '') + place : S.hub;
   hubLink.href = hubTarget;
   if (S.bot) botLink.href = S.bot;
+  if (S.cockpit) cockpitLink.href = S.cockpit;
 
   let since = 0;        // when the wake-up call went out
   let again = false;    // the second call, in case the first one got lost
@@ -102,13 +104,15 @@
   const seconds = () => Math.round((Date.now() - since) / 1000);
   const PATIENCE = 'Meist dauert das 10 bis 30 Sekunden, aus dem Ruhezustand bis zu einer Minute.';
 
-  function show(dot, what, more, { wake = false, hub = false, bot = false, hints = false } = {}) {
+  // others: the buttons beside the hub's - the TISS Bot and the Gründungs-Cockpit, each when the Pi knows where it is
+  function show(dot, what, more, { wake = false, hub = false, others = false, hints = false } = {}) {
     $('dot').className = `dot ${dot}`;
     $('what').textContent = what;
     $('more').textContent = more;
     wakeButton.hidden = !wake;
     hubLink.hidden = !hub;
-    botLink.hidden = !bot || !S.bot;
+    botLink.hidden = !others || !S.bot;
+    cockpitLink.hidden = !others || !S.cockpit;
     $('hints').hidden = !hints;
   }
 
@@ -140,7 +144,7 @@
       // Up, but the hub is not there yet - after a restart Windows waits for the sign-in first
       show('ok busy', 'Der PC ist wach', since && seconds() > 45
         ? 'Der Hub antwortet nicht. Hat Windows neu gestartet? Dann startet er erst, wenn du dich am PC anmeldest.'
-        : 'Der Hub antwortet noch nicht …', { hub: true, bot: true });
+        : 'Der Hub antwortet noch nicht …', { hub: true, others: true });
       timer = setTimeout(look, 2000);
       return;
     }
@@ -165,12 +169,12 @@
 
   function arrived() {
     show('ok', 'Der PC ist wach', `${since ? `Nach ${seconds()} Sekunden.` : 'Er war schon wach.'} ${onward ? 'Der Plugin Hub öffnet sich …' : ''}`,
-      { hub: true, bot: true });
-    // A moment for the bot's button, then the hub
+      { hub: true, others: true });
+    // A moment for the other buttons, then the hub
     if (onward) timer = setTimeout(() => { onward = false; location.href = hubTarget; }, 2000);
   }
 
-  for (const link of [hubLink, botLink]) link.addEventListener('click', () => { onward = false; clearTimeout(timer); });
+  for (const link of [hubLink, botLink, cockpitLink]) link.addEventListener('click', () => { onward = false; clearTimeout(timer); });
   wakeButton.addEventListener('click', wake);
 
   // Back from the hub (the back gesture, or the tab woken up again): look again, but stay here
